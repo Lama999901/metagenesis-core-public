@@ -3,7 +3,7 @@
 > **START HERE:** `python scripts/session_close.py --read` → shows full current state in 5 lines
 
 > Loaded automatically by all GSD agents via CLAUDE.md.
-> Last updated: 2026-04-12 | v1.0.0-rc1 LIVE | 20 templates | 2509 tests
+> Last updated: 2026-04-12 | v1.0.0-rc1 LIVE | 20 templates | 2575 tests
 
 ---
 
@@ -117,7 +117,7 @@ scripts/mg.py                                    ← core verifier, modify caref
 "blockchain"        → "cryptographic hash chain"
 "unforgeable"       → don't use
 "GPT-5"             → doesn't exist
-"100% test success" → "2509 tests PASS"
+"100% test success" → "2575 tests PASS"
 any stale test count → always use current count from system_manifest.json
 any stale version    → always use v1.0.0-rc1
 ```
@@ -128,7 +128,7 @@ any stale version    → always use v1.0.0-rc1
 
 ```bash
 python scripts/steward_audit.py      # → STEWARD AUDIT: PASS
-python -m pytest tests/ -q           # → 2509 passed (Linux and Windows CI)
+python -m pytest tests/ -q           # → 2575 passed (Linux and Windows CI)
 python scripts/deep_verify.py        # → ALL 13 TESTS PASSED
 python scripts/check_stale_docs.py   # → All critical documentation is current
 python scripts/agent_diff_review.py  # → DIFF REVIEW PASSED
@@ -160,12 +160,12 @@ git push origin feat/description
 
 ```
 Date:        2026-04-12
-Tests:       2509 passing (Linux and Windows, both measured in CI)
+Tests:       2575 passing (Linux and Windows, both measured in CI)
 File-input:  51.2% (21 file-input / 20 built-in; inputs generated: DATA_001)
 Templates:   20 domain templates (all have 4-step Step Chain)
 Layers:      5 verification (integrity + semantic + step chain + signing + temporal)
 Checks:      22 (agent_evolution.py)
-Last:        v1.0.0-rc1: SDK, GitHub Action, Zenodo DOI, recursive evolution, 2509 tests, 22 checks, coverage 87%
+Last:        v1.0.0-rc1: SDK, GitHub Action, Zenodo DOI, recursive evolution, 2575 tests, 22 checks, coverage 87%
 Next:        First client $299. Check Zoho SPAM. Update Project Knowledge files in Claude Projects.
 ```
 
@@ -306,8 +306,9 @@ Path("a/b/c").mkdir()                        # ← FileNotFoundError
 Path("a/b/c").mkdir(parents=True, exist_ok=True)  # ← correct
 
 # BUG 6: Index.html has 11 places with test count INCLUDING prose
-# Use PowerShell batch replace:
-# (Get-Content index.html -Raw) -replace 'OLD_N', 'NEW_N' | Set-Content index.html
+# Use: python scripts/sync_test_count.py OLD_N NEW_N     (add --check to preview)
+# NOT a plain text replace: on 2026-06-15 a replace of 2429 by 2428 turned the
+# price "%24299" in the purchase link of index.html into "%24289" ($289).
 
 # BUG 7: GSD "Deviation noted" = stub was created, not real file
 # ALWAYS: copy_file_user_to_claude → bash verify after ANY GSD task
@@ -357,6 +358,7 @@ scripts/agent_pr_creator.py ← Level 3 autonomous PR (280+ lines, 5 detectors)
 scripts/agent_pilot.py      ← pilot onboarding automation (443 lines)
 scripts/agent_learn.py      ← session memory (88 sessions, 15 patterns)
 scripts/check_stale_docs.py ← documentation currency checker
+scripts/sync_test_count.py  ← moves the test count in every file that states it (only where the number stands alone; updates check_stale_docs rules)
 scripts/mg_self_audit.py    ← protocol self-audit (Ed25519-signed baseline, 8 core scripts)
 scripts/mg_receipt.py       ← human-readable verification receipt generator
 scripts/mg_verify_standalone.py ← zero-dependency standalone verifier (single-file)
@@ -374,7 +376,7 @@ reports/scientific_claim_index.md  ← claim registry
 reports/canonical_state.md  ← authoritative list (LOCKED)
 reports/known_faults.yaml   ← known limitations (SCOPE_001 + ENV_001)
 paper.md + paper.bib        ← JOSS paper (resubmit Sep 2026)
-index.html                  ← site (2509 tests/20 claims/5 layers/8 innovations)
+index.html                  ← site (2575 tests/20 claims/5 layers/8 innovations)
 CONTEXT_SNAPSHOT.md         ← live state for AI agents
 ```
 
@@ -452,5 +454,5 @@ Append to `01-sessions\YYYY-MM-DD.md` after each session.
 ---
 
 *CLAUDE.md v2.2 — 2026-04-12 — MetaGenesis Core v1.0.0-rc1 LIVE*
-*2509 tests | 20 claims | 22 checks | Level 3 autonomous forge ACTIVE*
+*2575 tests | 20 claims | 22 checks | Level 3 autonomous forge ACTIVE*
 *Mission: notary for computations. First client = history.*

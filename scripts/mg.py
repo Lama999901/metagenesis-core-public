@@ -245,6 +245,24 @@ def _verify_pack(pack_dir: Path, *, key_path=None, fingerprint=None) -> tuple[bo
     return True, "PASS", report
 
 
+def _not_checked_lines(report: dict) -> list:
+    """Lines naming the checks of a report that had nothing to check.
+
+    A pack can PASS while a layer was skipped: no signature file, no temporal
+    record, or a signature with no --fingerprint/--key to check it against.
+    The verdict line stays "PASS"; these lines say what it does not cover.
+    """
+    skipped = [c for c in report.get("checks", []) if c.get("status") == "skip"]
+    if not skipped:
+        return []
+    lines = [f"Not checked ({len(skipped)}):"]
+    for check in skipped:
+        name = str(check.get("name", "?")).replace("_", " ")
+        details = str(check.get("details", "")).strip()
+        lines.append(f"  {name}: {details}" if details else f"  {name}")
+    return lines
+
+
 _EXPECTED_DOMAIN_KEYS = {
     "mtr_phase", "inputs", "result", "execution_trace",
     "trace_root_hash", "anchor_hash", "anchor_claim_id",
@@ -574,8 +592,11 @@ def cmd_verify_chain(args) -> int:
 
 
 def cmd_pack_verify(args) -> int:
-    ok, msg, _ = _verify_pack(args.input)
+    ok, msg, report = _verify_pack(args.input)
     print(msg)
+    if ok:
+        for line in _not_checked_lines(report):
+            print(line, file=sys.stderr)
     return 0 if ok else 1
 
 
@@ -713,6 +734,11 @@ def main():
             _write_verification_receipt(Path(receipt_path), a.pack, ok, report)
 
         print(msg)
+        if ok:
+            # stdout carries the verdict only; what the verdict does not cover
+            # goes to stderr, so a bare PASS is not read as "everything checked".
+            for line in _not_checked_lines(report):
+                print(line, file=sys.stderr)
         return 0 if ok else 1
 
     verify_top.set_defaults(func=_verify_pack_cmd)

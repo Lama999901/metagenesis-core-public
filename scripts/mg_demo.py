@@ -40,6 +40,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.mg_client import verify_bundle  # noqa: E402
+from scripts.mg_verify_standalone import layer_status  # noqa: E402
 from scripts.mg_receipt import (  # noqa: E402
     CLAIM_DESCRIPTIONS,
     PHYSICAL_ANCHORS,
@@ -178,12 +179,24 @@ def _extract_and_verify(bundle_zip: Path) -> tuple:
         return False, [("Extraction", False, str(exc))], None, None
 
 
+def _skipped_layers(results: list) -> list:
+    """Names of the layers that did not fail but had nothing to check."""
+    return [name for name, passed, detail in results
+            if layer_status(passed, detail) == "skip"]
+
+
 def _print_layer_results(results: list):
-    """Print 5-layer verification results with PASS/FAIL icons."""
+    """Print the result of each layer: PASS, FAIL, or SKIP.
+
+    SKIP means the layer had nothing to check (the bundle is not signed, has
+    no temporal record, or no signer key was supplied). A skipped layer is
+    never shown as PASS (FAULT_013, FAULT_014).
+    """
+    icons = {"pass": f"{G}PASS{X}", "fail": f"{R}FAIL{X}", "skip": f"{Y}SKIP{X}"}
     print(f"\n{B}  Verification Results{X}")
     print(f"  {'=' * 60}")
     for name, passed, detail in results:
-        icon = f"{G}PASS{X}" if passed else f"{R}FAIL{X}"
+        icon = icons[layer_status(passed, detail)]
         print(f"  [{icon}] {name}")
         print(f"         {DIM}{detail}{X}")
     print(f"  {'=' * 60}")
@@ -251,7 +264,7 @@ def run_domain_demo(domain_key: str, output_dir: Path) -> bool:
             # Print individual receipt (use short claim ID for proper lookup)
             receipt_evidence = dict(evidence)
             receipt_evidence["mtr_phase"] = claim_tag_from_evidence
-            receipt_text = format_receipt(receipt_evidence)
+            receipt_text = format_receipt(receipt_evidence, layer_results=results)
             print(f"\n{receipt_text}")
 
             claim_summaries.append({
@@ -259,6 +272,8 @@ def run_domain_demo(domain_key: str, output_dir: Path) -> bool:
                 "description": desc,
                 "anchor": anchor,
                 "passed": passed,
+                "layers": len(results),
+                "skipped": _skipped_layers(results),
                 "bundle_zip": str(bundle_zip.relative_to(REPO_ROOT)),
                 "trace_root_hash": evidence.get("trace_root_hash", ""),
             })
@@ -304,16 +319,32 @@ def run_domain_demo(domain_key: str, output_dir: Path) -> bool:
         lines.append(f"         {cs['description']}")
         if cs["trace_root_hash"]:
             lines.append(f"         Chain root: {cs['trace_root_hash'][:16]}...")
+        if cs["passed"]:
+            checked = cs["layers"] - len(cs["skipped"])
+            lines.append(f"         Layers checked: {checked} of {cs['layers']}")
         lines.append("")
 
     lines.append("Verification Result")
     lines.append("-------------------")
     if all_passed and n_claims > 0:
-        lines.append(
-            f"  All {n_claims} claim(s) verified through 5 independent"
-            " cryptographic layers."
-        )
-        lines.append("  Each layer catches attacks the other four miss.")
+        not_checked = sorted({name for cs in claim_summaries for name in cs["skipped"]})
+        if not not_checked:
+            lines.append(
+                f"  All {n_claims} claim(s) verified through 5 independent"
+                " cryptographic layers."
+            )
+            lines.append("  Each layer catches attacks the other four miss.")
+        else:
+            lines.append(
+                f"  All {n_claims} claim(s) passed every layer that had something to check."
+            )
+            lines.append("  Not checked in this run:")
+            for name in not_checked:
+                count = sum(1 for cs in claim_summaries if name in cs["skipped"])
+                lines.append(f"    {name} ({count} of {n_claims} bundle(s))")
+            lines.append("  A layer is not checked when the bundle carries nothing for it")
+            lines.append("  (no signature, no temporal record) or when no signer key or")
+            lines.append("  fingerprint was supplied.")
     else:
         lines.append(f"  {overall}: not all claims passed verification.")
     lines.append("")
@@ -325,7 +356,7 @@ def run_domain_demo(domain_key: str, output_dir: Path) -> bool:
     for bp in bundle_paths_for_receipt:
         lines.append(f"  python scripts/mg.py verify --pack {bp}")
     lines.append("")
-    lines.append("  Offline. Any machine. No trust required.")
+    lines.append("  Offline. Any machine.")
     lines.append("")
     lines.append("============================================================")
     lines.append("MetaGenesis Core | MIT License")
