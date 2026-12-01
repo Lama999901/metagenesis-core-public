@@ -139,7 +139,7 @@ def update_claude_md(state: dict, summary: str, next_priority: str) -> None:
 ```
 Date:        {date}
 Tests:       {state['tests']} passing
-Real ratio:  {state['ratio']:.1%} ({state['real_verifications']} real / 20 synthetic)
+File-input:  {state['ratio']:.1%} ({state['real_verifications']} file-input / 20 built-in; inputs generated: DATA_001)
 Templates:   20 domain templates (all have 4-step Step Chain)
 Layers:      5 verification (integrity + semantic + step chain + signing + temporal)
 Checks:      22 (agent_evolution.py)

@@ -281,7 +281,7 @@ The single `[CITATION UNVERIFIED]` flag on DO-178C Table A-7 objective #9 is pre
 - **MetaGenesis coverage:**
   - "Secure storage, safe retrieval, clear referencing" — Layers 1 + 4 + 5.
   - "Reproducibility through transparency" — every claim has a one-line `reproduction` command recorded in `reports/scientific_claim_index.md`.
-  - 21 of 41 claims use real data (51.2% real ratio per `system_manifest.json`).
+  - 21 of 41 bundles are built through the file-input path (51.2% per `system_manifest.json`); their inputs are generated, not measured (DATA_001).
 - **[GAP]** ALLEA also addresses authorship, peer review, and conflicts of interest — purely human-editorial concerns. Out of scope.
 - **Source:** [ALLEA European Code of Conduct 2023](https://allea.org/code-of-conduct/) · [Horizon Europe — Code PDF](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/european-code-of-conduct-for-research-integrity_horizon_en.pdf)
 

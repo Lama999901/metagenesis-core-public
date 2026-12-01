@@ -4,8 +4,8 @@
 
 *Package any computational result into a self-contained bundle that anyone can independently verify offline — no zero-knowledge proving overhead, no distributed-ledger infrastructure, just SHA-256 and one command on any machine.*
 
-[![Tests](https://img.shields.io/badge/Tests-2428%20passing-brightgreen.svg)](tests/)
-[![Real Ratio](https://img.shields.io/badge/Real%20Verified-51.2%25-blue.svg)](proof_library/)
+[![Tests](https://img.shields.io/badge/Tests-2445%20passing-brightgreen.svg)](tests/)
+[![File-input bundles](https://img.shields.io/badge/File--input%20bundles-21%20of%2041-blue.svg)](proof_library/)
 [![Patent Pending](https://img.shields.io/badge/Patent-Pending%20%2363%2F996%2C819-orange.svg)](ppa/README_PPA.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19521091.svg)](https://doi.org/10.5281/zenodo.19521091)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -35,6 +35,7 @@ python scripts/mg.py verify --pack bundle.zip
 - Detection of training- or input-data contamination.
 - Creation or improvement of any model or simulation — MetaGenesis Core builds none.
 - A replacement for physical validation or measurement.
+- That the proof library's inputs are measurements — they are produced by a seeded generator and exercise the file-input path (DATA_001).
 
 ---
 
@@ -113,7 +114,7 @@ Level 4 — Intentionally absent A system that can rewrite its own rules provide
 
 Level 4 is missing on purpose. A notary cannot notarize their own documents. A verification system that autonomously adjusts its own success criteria would be circular: it passes because it decided it should pass. The human gate at Level 3 is not a weakness — it is the mechanism that makes everything below it trustworthy.
 
-The learning loop is real, and so is its honesty about its own limits: a pre-2026-04-28 window of the agent-memory record was lost in a working-copy cleanup (the 2026-04-28 data-loss event), and that learning history is unrecoverable. The decision history of that window survives in commits, tags, and `EVOLUTION_LOG.md`, and the verifiable claim surface — 20 claims, 2428 tests, the 5-layer chain — was 100% intact throughout. The gap was detected, audited, and registered rather than hidden, which is itself evidence the protocol's self-application works. The system reads its own coverage reports and decides what to build next — but a human decides whether to change the rules.
+The learning loop is real, and so is its honesty about its own limits: a pre-2026-04-28 window of the agent-memory record was lost in a working-copy cleanup (the 2026-04-28 data-loss event), and that learning history is unrecoverable. The decision history of that window survives in commits, tags, and `EVOLUTION_LOG.md`, and the verifiable claim surface — 20 claims, 2445 tests, the 5-layer chain — was 100% intact throughout. The gap was detected, audited, and registered rather than hidden, which is itself evidence the protocol's self-application works. The system reads its own coverage reports and decides what to build next — but a human decides whether to change the rules.
 
 Full architecture: [docs/EVOLUTIONARY_ARCHITECTURE.md](docs/EVOLUTIONARY_ARCHITECTURE.md)
 
@@ -210,7 +211,7 @@ git clone https://github.com/Lama999901/metagenesis-core-public
 cd metagenesis-core-public
 pip install -r requirements.txt
 
-# Run a domain demo with real verified bundles
+# Run a domain demo with bundles from the proof library
 python scripts/mg_demo.py --domain materials
 ```
 
@@ -292,7 +293,7 @@ No existing tool does this. Experiment trackers record what happened. Docker rep
 | **Data Pipelines** | DATA-PIPE-01 | Schema and range validation certificates |
 | **System Identification** | SYSID-01 | ARX model calibration |
 
-20 claims. 21 verified bundles. 51.2% verified against real external data.
+20 claims. 21 bundles built through the file-input path (51.2% of 41). Their input files are produced by a seeded generator, not measured in a laboratory (DATA_001).
 
 ---
 
@@ -354,8 +355,8 @@ Full limitations: `reports/known_faults.yaml` and `SECURITY.md`
 This is not a prototype.
 
 ```
-Tests:           2428 passing (2428 on Linux/CI; 2422 on win32 — 1 platform skip)
-Real ratio:      51.2% (21 verified against real external data / 41 total)
+Tests:           2445 passing (2445 on Linux/CI; 2439 on win32 — 1 platform skip)
+File-input:      51.2% (21 of 41 bundles; inputs generated, not measured: DATA_001)
 Claims:          20 active across 8 domains
 Layers:          5 independent (proven by CERT-11)
 Innovations:     10 (4 filed PPA #63/996,819, 4 post-filing implemented, 2 architecturally designed — patent pending)
@@ -368,7 +369,7 @@ Dependencies:    Python 3.11+ stdlib only (zero external dependencies)
 
 ```bash
 python scripts/steward_audit.py         # STEWARD AUDIT: PASS
-python -m pytest tests/ -q              # 2428 passed (2422 + 1 skip on win32)
+python -m pytest tests/ -q              # 2445 passed (2439 + 1 skip on win32)
 python scripts/deep_verify.py           # ALL 13 TESTS PASSED
 python scripts/agent_evolution.py       # ALL 22 CHECKS PASSED
 ```
@@ -420,7 +421,7 @@ Yehor Bazhynov — inventor, USPTO #63/996,819.
 
 Construction worker by day. Built this after shifts and weekends. No CS degree. No team. No funding.
 
-2428 tests. Patent filed. 60 days.
+2445 tests. Patent filed. 60 days.
 
 There is a deeper paradox here.
 
@@ -507,4 +508,4 @@ Commercial licensing available for organizations building on the protocol.
 
 ---
 
-*MetaGenesis Core v1.0.0-rc1 | 2428 tests | 51.2% real | Patent Pending #63/996,819*
+*MetaGenesis Core v1.0.0-rc1 | 2445 tests | 51.2% file-input | Patent Pending #63/996,819*
