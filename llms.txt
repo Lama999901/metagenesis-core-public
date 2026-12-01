@@ -122,13 +122,13 @@ Non-provisional filing will consolidate all 10 under a single unified claim fami
 ## How to verify everything works
 
 python scripts/steward_audit.py                              # PASS
-python -m pytest tests/ -q                                   # 2497 passed (Linux and Windows CI)
+python -m pytest tests/ -q                                   # 2509 passed (Linux and Windows CI)
 python demos/open_data_demo_01/run_demo.py                   # PASS PASS
 
 ## Current state (2026-04-12)
 
 - Claims: 20
-- Tests: 2497 passing (Linux and Windows, both measured in CI)
+- Tests: 2509 passing (Linux and Windows, both measured in CI)
 - Verification layers: 5 (integrity + semantic + step chain + bundle signing + temporal commitment)
 - Domains: 8 (materials, sysid, data, ml, digital_twin, pharma_biotech, financial_risk, fundamental_physics)
 - Agent checks: 22 (agent_evolution.py)

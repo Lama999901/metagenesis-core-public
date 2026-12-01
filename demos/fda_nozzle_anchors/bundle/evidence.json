@@ -1,0 +1,279 @@
+{
+ "execution_trace": [
+  {
+   "hash": "a0287cd52c9963a9505ece757c913231e207b88ee3b5ce82fd6c40f3a18e4e95",
+   "name": "init_params",
+   "step": 1
+  },
+  {
+   "hash": "377ffb0f19f52b1a17c148c6fae9899c4a772d8676fae4343cc080ab016e22f2",
+   "name": "compute",
+   "step": 2
+  },
+  {
+   "hash": "070bdb8d0232575df61cab0e8114a4df6913dd87c03c8afd521010f8a6016f2a",
+   "name": "metrics",
+   "step": 3
+  },
+  {
+   "hash": "8a1624969e36d94858750257dbded1cac7868a1da7c7a2e5a75cd1cc13229ad1",
+   "name": "threshold_check",
+   "output": {
+    "pass": true
+   },
+   "step": 4
+  }
+ ],
+ "inputs": {
+  "archives_sha256": {
+   "CD_Re_2000.zip": "9d931249aab7f3688031b60856dedd9de19e238f1ab02f688caca3fb487fa49d",
+   "CD_Re_3500.zip": "e4fc21825322b7e6885c631738207f77e111f870b2cd2d9956584e733c209d3f",
+   "CD_Re_500.zip": "32ac63b390bd04b3c3908bc82c046a2cd2a63513f6f40b05b87f7a94342d3f10",
+   "CD_Re_5000.zip": "81392fc4c14c1c67e70258b6cc322a620ff4494298477b237e6c9d4222875e26",
+   "CD_Re_6500.zip": "4e86d9d3ab26c72f41524e0c9727223b1a276b7f42cc423f3c415e544ac6d2ca",
+   "SE_exp_0500.zip": "c33d8d604c072edd0298890274e9b8d625bb39281e2b691c51dac639aaf95d58",
+   "SE_exp_2000.zip": "b03a1f115eb952c030b94379ac41f85542b39639751c0971162bfd94ca02f7ea",
+   "SE_exp_3500.zip": "abb47dacee13beeb811cdf3514d02eb31fb31da0f7d9bf272cad4f7e2c02d3a1",
+   "SE_exp_5000.zip": "2491e33610bdfff03a259b11e86c9073d5a901c8d6f2bd5d1a46ed186cd82b75",
+   "SE_exp_6500.zip": "5e326233651435b45631fcffd1fd5d972a69725036566600f086667819d2551f"
+  },
+  "code": {
+   "file": "demos/fda_nozzle_anchors/build_anchors.py",
+   "sha256_lf": "30780c2615c426e83a962568d9e952471b97a983cc9c79e1de3481c018055e69"
+  },
+  "rules": {
+   "min_experiments": 3,
+   "quantities": {
+    "centerline_velocity": "axial velocity on the nozzle axis at station z, divided by the nominal throat mean velocity Q / (pi * r^2), r = 0.002 m",
+    "wall_pressure": "wall pressure at station z as given in the source files (relative to their own reference), divided by the nominal throat dynamic pressure 0.5 * rho * (Q / (pi * r^2))^2"
+   },
+   "station_decimals": 5,
+   "throat_radius_m": 0.002,
+   "value_decimals": 6
+  },
+  "source": {
+   "commit": "76cdd3423845a398fc75f8121be4130caca4de90",
+   "dataset": "Round Robin 1 Data Sets, Version 2.0 (P. Hariharan, R. A. Malinauskas), doi:10.17917/C78G69",
+   "method_paper": "Hariharan et al., J. Biomech. Eng. 133(4):041002, 2011, doi:10.1115/1.4003440",
+   "path": "Nozzle/Data",
+   "publisher": "U.S. Food and Drug Administration, CDRH, Office of Science and Engineering Laboratories",
+   "repository": "https://github.com/OSEL-DAM/CFD-and-Blood-Damage-Benchmarks",
+   "terms": "public domain (17 U.S.C. 105); this is a derived work, see SOURCE.md"
+  }
+ },
+ "mtr_phase": "DEMO-FDA-NOZZLE-ANCHORS-01",
+ "result": {
+  "anchor_files": {
+   "anchors/fda_nozzle_centerline_velocity.json": "7cc6844f84ecb7fbfca758965d65039de84530d502cedd5fe15d01b4cbcbb347",
+   "anchors/fda_nozzle_wall_pressure.json": "feeb7b364181e8df7f9d97486ae3bf4cbec69f3f8ee094cfafd5fec0f716f889"
+  },
+  "checks": {
+   "all_datasets_found": true,
+   "archives_match_pinned_sha256": true,
+   "every_anchor_has_min_experiments": true,
+   "header_codes_match_file_names": true,
+   "header_reynolds_match_file_names": true,
+   "header_values_reproduce_reynolds": true,
+   "no_duplicate_stations": true
+  },
+  "pass": true,
+  "summary": {
+   "centerline_velocity": {
+    "cases": [
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.201017,
+      "median_sd": 0.094447,
+      "n_anchors": 12,
+      "n_experiments_max": 4,
+      "n_experiments_min": 4,
+      "reynolds_throat": 500
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.261563,
+      "median_sd": 0.159766,
+      "n_anchors": 12,
+      "n_experiments_max": 4,
+      "n_experiments_min": 4,
+      "reynolds_throat": 2000
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.236308,
+      "median_sd": 0.117116,
+      "n_anchors": 12,
+      "n_experiments_max": 4,
+      "n_experiments_min": 4,
+      "reynolds_throat": 3500
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.240974,
+      "median_sd": 0.062766,
+      "n_anchors": 12,
+      "n_experiments_max": 4,
+      "n_experiments_min": 4,
+      "reynolds_throat": 5000
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.200069,
+      "median_sd": 0.077071,
+      "n_anchors": 12,
+      "n_experiments_max": 4,
+      "n_experiments_min": 4,
+      "reynolds_throat": 6500
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.136296,
+      "median_sd": 0.046125,
+      "n_anchors": 15,
+      "n_experiments_max": 5,
+      "n_experiments_min": 3,
+      "reynolds_throat": 500
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.354114,
+      "median_sd": 0.034562,
+      "n_anchors": 15,
+      "n_experiments_max": 5,
+      "n_experiments_min": 3,
+      "reynolds_throat": 2000
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.059458,
+      "median_sd": 0.023208,
+      "n_anchors": 15,
+      "n_experiments_max": 5,
+      "n_experiments_min": 3,
+      "reynolds_throat": 3500
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.041719,
+      "median_sd": 0.020273,
+      "n_anchors": 15,
+      "n_experiments_max": 5,
+      "n_experiments_min": 3,
+      "reynolds_throat": 5000
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.065045,
+      "median_sd": 0.036863,
+      "n_anchors": 15,
+      "n_experiments_max": 5,
+      "n_experiments_min": 3,
+      "reynolds_throat": 6500
+     }
+    ],
+    "n_anchors": 135
+   },
+   "wall_pressure": {
+    "cases": [
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.760929,
+      "median_sd": 0.397846,
+      "n_anchors": 17,
+      "n_experiments_max": 3,
+      "n_experiments_min": 3,
+      "reynolds_throat": 500
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.465899,
+      "median_sd": 0.188575,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 2000
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.116556,
+      "median_sd": 0.070112,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 3500
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.179732,
+      "median_sd": 0.045778,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 5000
+     },
+     {
+      "geometry": "conical_diffuser",
+      "max_sd": 0.278369,
+      "median_sd": 0.139277,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 6500
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 1.135798,
+      "median_sd": 0.621161,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 4,
+      "reynolds_throat": 500
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.941521,
+      "median_sd": 0.683,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 2000
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.209098,
+      "median_sd": 0.070714,
+      "n_anchors": 17,
+      "n_experiments_max": 5,
+      "n_experiments_min": 4,
+      "reynolds_throat": 3500
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.22773,
+      "median_sd": 0.056344,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 5000
+     },
+     {
+      "geometry": "sudden_expansion",
+      "max_sd": 0.133111,
+      "median_sd": 0.044823,
+      "n_anchors": 17,
+      "n_experiments_max": 4,
+      "n_experiments_min": 3,
+      "reynolds_throat": 6500
+     }
+    ],
+    "n_anchors": 170
+   }
+  },
+  "threshold": {
+   "expected_datasets": 50,
+   "min_experiments": 3,
+   "reynolds_header_tolerance": 0.001
+  }
+ },
+ "trace_root_hash": "8a1624969e36d94858750257dbded1cac7868a1da7c7a2e5a75cd1cc13229ad1"
+}

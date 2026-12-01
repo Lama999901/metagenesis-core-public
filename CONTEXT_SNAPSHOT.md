@@ -22,7 +22,7 @@
 
 | Parameter | Value |
 |---|---|
-| Tests | **2497 passing** (Linux and Windows, both measured in CI) |
+| Tests | **2509 passing** (Linux and Windows, both measured in CI) |
 | steward_audit | PASS |
 | CI | GREEN |
 | Active claims | **20** |
@@ -101,7 +101,7 @@ Physical anchor scope (SCOPE_001): MTR-1/2/3/4/5/6, DT-FEM-01, DRIFT-01, DT-CALI
 
 ```bash
 python scripts/steward_audit.py          # → STEWARD AUDIT: PASS
-python -m pytest tests/ -q               # → 2497 passed (Linux and Windows CI)
+python -m pytest tests/ -q               # → 2509 passed (Linux and Windows CI)
 python scripts/deep_verify.py            # → ALL 13 TESTS PASSED
 python demos/open_data_demo_01/run_demo.py  # → PASS PASS
 

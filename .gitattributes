@@ -5,3 +5,6 @@ index.html merge=union
 # Gift bundle is hash-sealed: bytes must be identical on every platform,
 # so git must never translate line endings for these files
 demos/patronus_halubench_gift/** -text
+
+# Same for the measured-anchors bundle: its files are listed by SHA-256
+demos/fda_nozzle_anchors/bundle/** -text
