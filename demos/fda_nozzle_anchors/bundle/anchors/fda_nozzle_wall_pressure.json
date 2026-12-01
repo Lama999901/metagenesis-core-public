@@ -1,0 +1,2983 @@
+{
+ "anchors": [
+  {
+   "anchor_id": "fda-nozzle-5ddb7ae92066",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.196543,
+   "value": 2.633401,
+   "values_by_experiment": {
+    "243": 2.852627,
+    "468": 2.472954,
+    "763": 2.574623
+   },
+   "z_m": -0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-dcbd95ba152f",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.218715,
+   "value": 2.646606,
+   "values_by_experiment": {
+    "243": 2.89224,
+    "468": 2.472954,
+    "763": 2.574623
+   },
+   "z_m": -0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-3c45cdcc0f02",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.436122,
+   "value": 2.602322,
+   "values_by_experiment": {
+    "243": 3.011099,
+    "468": 2.143222,
+    "763": 2.652645
+   },
+   "z_m": -0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-e244d8400442",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.308668,
+   "value": 2.844547,
+   "values_by_experiment": {
+    "243": 3.169582,
+    "468": 2.555379,
+    "763": 2.808678
+   },
+   "z_m": -0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-3f935620e184",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.217852,
+   "value": 2.88442,
+   "values_by_experiment": {
+    "243": 3.050723,
+    "468": 2.637815,
+    "763": 2.964723
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-9b0ea3a4c3ef",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.414252,
+   "value": 2.56311,
+   "values_by_experiment": {
+    "243": 2.971487,
+    "468": 2.143222,
+    "763": 2.574623
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-0d66082154b1",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.491377,
+   "value": 0.950532,
+   "values_by_experiment": {
+    "243": 1.307454,
+    "468": 1.154047,
+    "763": 0.390095
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-14e2c32ffb5f",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.560373,
+   "value": 0.646685,
+   "values_by_experiment": {
+    "243": 0.950875,
+    "468": 0.989181,
+    "763": 0.0
+   },
+   "z_m": 0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-1cb0a8f19c89",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.635791,
+   "value": 0.249737,
+   "values_by_experiment": {
+    "243": 0.475438,
+    "468": 0.741885,
+    "763": -0.468113
+   },
+   "z_m": 0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-1be0fee78fc1",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.760929,
+   "value": -0.132941,
+   "values_by_experiment": {
+    "243": -0.03962,
+    "468": 0.577022,
+    "763": -0.936227
+   },
+   "z_m": 0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-c589b107e3da",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.711139,
+   "value": -0.373039,
+   "values_by_experiment": {
+    "243": -0.356578,
+    "468": 0.329727,
+    "763": -1.092265
+   },
+   "z_m": 0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-b27c8ff51bb5",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.538139,
+   "value": -0.695693,
+   "values_by_experiment": {
+    "243": -0.07924,
+    "468": -1.071612,
+    "763": -0.936227
+   },
+   "z_m": 0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-824259f0c10e",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.397846,
+   "value": -0.470023,
+   "values_by_experiment": {
+    "243": -0.03962,
+    "468": -0.824317,
+    "763": -0.546132
+   },
+   "z_m": 0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-60f7cec40789",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.170814,
+   "value": -0.267825,
+   "values_by_experiment": {
+    "243": -0.07924,
+    "468": -0.412158,
+    "763": -0.312076
+   },
+   "z_m": 0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-b4c7e3fe4cae",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.201696,
+   "value": -0.043626,
+   "values_by_experiment": {
+    "243": -0.03962,
+    "468": -0.247295,
+    "763": 0.156038
+   },
+   "z_m": 0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-2967f365b221",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.135133,
+   "value": 0.078019,
+   "values_by_experiment": {
+    "243": 0.0,
+    "468": 0.0,
+    "763": 0.234057
+   },
+   "z_m": 0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-f3235f4c5763",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-c6291f77fba3",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.188575,
+   "value": 2.078757,
+   "values_by_experiment": {
+    "243": 2.183298,
+    "297": 1.894909,
+    "468": 1.946934,
+    "763": 2.289887
+   },
+   "z_m": -0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-af3173ed2287",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.143628,
+   "value": 2.106782,
+   "values_by_experiment": {
+    "243": 2.183298,
+    "297": 2.003422,
+    "468": 1.970223,
+    "763": 2.270184
+   },
+   "z_m": -0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-1f2b7d9d2cc5",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.16254,
+   "value": 2.087608,
+   "values_by_experiment": {
+    "243": 2.185808,
+    "297": 1.947776,
+    "468": 1.951589,
+    "763": 2.26526
+   },
+   "z_m": -0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-c242a56ac885",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.119562,
+   "value": 2.116957,
+   "values_by_experiment": {
+    "243": 2.178277,
+    "297": 2.017338,
+    "468": 2.016801,
+    "763": 2.255412
+   },
+   "z_m": -0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-8690d52f66ce",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.154755,
+   "value": 2.106468,
+   "values_by_experiment": {
+    "243": 2.190829,
+    "297": 2.003422,
+    "468": 1.951589,
+    "763": 2.280032
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-6b986b3225b3",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.186734,
+   "value": 2.125014,
+   "values_by_experiment": {
+    "243": 2.190829,
+    "297": 1.994146,
+    "468": 1.956251,
+    "763": 2.358829
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-2e0c149d5b86",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.243178,
+   "value": -0.071623,
+   "values_by_experiment": {
+    "243": 0.050191,
+    "297": -0.426656,
+    "468": -0.023289,
+    "763": 0.113263
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-377a35b4b6f7",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.266361,
+   "value": 0.327637,
+   "values_by_experiment": {
+    "243": 0.446698,
+    "297": -0.055651,
+    "468": 0.367961,
+    "763": 0.551542
+   },
+   "z_m": 0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-c49c444db6dd",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.292908,
+   "value": 0.159453,
+   "values_by_experiment": {
+    "243": 0.283578,
+    "297": -0.259703,
+    "468": 0.200283,
+    "763": 0.413656
+   },
+   "z_m": 0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-9f5c421f9d09",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.065929,
+   "value": 0.123518,
+   "values_by_experiment": {
+    "243": 0.117948,
+    "468": 0.060551,
+    "763": 0.192055
+   },
+   "z_m": 0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-13f7d891b6bd",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.397851,
+   "value": -0.184119,
+   "values_by_experiment": {
+    "243": -0.010038,
+    "297": -0.769833,
+    "468": -0.069866,
+    "763": 0.113263
+   },
+   "z_m": 0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-b561d67d16d4",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.465899,
+   "value": -0.102476,
+   "values_by_experiment": {
+    "243": 0.065248,
+    "297": -0.584333,
+    "468": -0.358646,
+    "763": 0.467826
+   },
+   "z_m": 0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-4b210d5b71c9",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.325904,
+   "value": -0.077199,
+   "values_by_experiment": {
+    "243": 0.070267,
+    "297": -0.565782,
+    "468": 0.093154,
+    "763": 0.093565
+   },
+   "z_m": 0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-d9da10274cd5",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.213542,
+   "value": -0.055919,
+   "values_by_experiment": {
+    "243": 0.075286,
+    "297": -0.347817,
+    "468": -0.079181,
+    "763": 0.128037
+   },
+   "z_m": 0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-059d32bae8aa",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.211721,
+   "value": 0.000162,
+   "values_by_experiment": {
+    "243": 0.080305,
+    "297": -0.315354,
+    "468": 0.097812,
+    "763": 0.137885
+   },
+   "z_m": 0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-52f947e23a7c",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.081449,
+   "value": 0.069018,
+   "values_by_experiment": {
+    "243": 0.072777,
+    "297": -0.046376,
+    "468": 0.111785,
+    "763": 0.137885
+   },
+   "z_m": 0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-1828388a3bed",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-1438fdb8174c",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.043157,
+   "value": 1.625806,
+   "values_by_experiment": {
+    "243": 1.603701,
+    "297": 1.650015,
+    "468": 1.577264,
+    "763": 1.672245
+   },
+   "z_m": -0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-5900f23c46ea",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.041255,
+   "value": 1.622733,
+   "values_by_experiment": {
+    "243": 1.603701,
+    "297": 1.637724,
+    "468": 1.577264,
+    "763": 1.672245
+   },
+   "z_m": -0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-0e8353ede917",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.037523,
+   "value": 1.620726,
+   "values_by_experiment": {
+    "243": 1.603701,
+    "297": 1.640582,
+    "468": 1.577264,
+    "763": 1.661357
+   },
+   "z_m": -0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-6d2b9a556d74",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.03188,
+   "value": 1.625399,
+   "values_by_experiment": {
+    "243": 1.603701,
+    "297": 1.656302,
+    "468": 1.592682,
+    "763": 1.648911
+   },
+   "z_m": -0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-393f31637a09",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.03967,
+   "value": 1.62352,
+   "values_by_experiment": {
+    "243": 1.603701,
+    "297": 1.654872,
+    "468": 1.577264,
+    "763": 1.658245
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-8b212e1c0c50",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.057028,
+   "value": 1.632834,
+   "values_by_experiment": {
+    "243": 1.6116,
+    "297": 1.67631,
+    "468": 1.561845,
+    "763": 1.681579
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-7873afd1e006",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.070685,
+   "value": -0.773965,
+   "values_by_experiment": {
+    "243": -0.8374,
+    "297": -0.823148,
+    "468": -0.750857,
+    "763": -0.684454
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-d31d30a60b0e",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.07084,
+   "value": -0.007365,
+   "values_by_experiment": {
+    "243": -0.0237,
+    "297": -0.072883,
+    "468": -0.026211,
+    "763": 0.093335
+   },
+   "z_m": 0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-d18d33dfd229",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.08359,
+   "value": -0.149905,
+   "values_by_experiment": {
+    "243": -0.15405,
+    "297": -0.218649,
+    "468": -0.195809,
+    "763": -0.031112
+   },
+   "z_m": 0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-411f3f7b487b",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.070112,
+   "value": -0.267485,
+   "values_by_experiment": {
+    "243": -0.312051,
+    "468": -0.303735,
+    "763": -0.186669
+   },
+   "z_m": 0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-2a6f94d036f9",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.116556,
+   "value": -0.449588,
+   "values_by_experiment": {
+    "243": -0.466101,
+    "297": -0.578777,
+    "468": -0.457915,
+    "763": -0.295561
+   },
+   "z_m": 0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-047b36d9e529",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.109612,
+   "value": -0.331905,
+   "values_by_experiment": {
+    "243": -0.308099,
+    "297": -0.467308,
+    "468": -0.349988,
+    "763": -0.202225
+   },
+   "z_m": 0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-6fb858c9ae39",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.10921,
+   "value": -0.188171,
+   "values_by_experiment": {
+    "243": -0.1343,
+    "297": -0.298677,
+    "468": -0.257482,
+    "763": -0.062223
+   },
+   "z_m": 0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-192ed36bdb81",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.116486,
+   "value": -0.11396,
+   "values_by_experiment": {
+    "243": -0.1264,
+    "297": -0.195784,
+    "468": -0.1881,
+    "763": 0.054445
+   },
+   "z_m": 0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-0b978ecb9898",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.064279,
+   "value": -0.083633,
+   "values_by_experiment": {
+    "243": -0.079,
+    "297": -0.141479,
+    "468": -0.118719,
+    "763": 0.004667
+   },
+   "z_m": 0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-771d37d5ddcb",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.079781,
+   "value": 0.007541,
+   "values_by_experiment": {
+    "243": -0.0079,
+    "297": -0.038585,
+    "468": -0.047796,
+    "763": 0.124446
+   },
+   "z_m": 0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-c30dd2bb1076",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-e17cb72633de",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.165122,
+   "value": 1.491575,
+   "values_by_experiment": {
+    "243": 1.412631,
+    "297": 1.737012,
+    "468": 1.381272,
+    "763": 1.435384
+   },
+   "z_m": -0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-19b4a594b287",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.178192,
+   "value": 1.493227,
+   "values_by_experiment": {
+    "243": 1.408814,
+    "297": 1.758065,
+    "468": 1.373725,
+    "763": 1.432305
+   },
+   "z_m": -0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-0559649e2b75",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.179732,
+   "value": 1.496444,
+   "values_by_experiment": {
+    "243": 1.412631,
+    "297": 1.763262,
+    "468": 1.373725,
+    "763": 1.436156
+   },
+   "z_m": -0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-d22ed5cb1a0e",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.172546,
+   "value": 1.49406,
+   "values_by_experiment": {
+    "243": 1.416449,
+    "297": 1.749911,
+    "468": 1.373725,
+    "763": 1.436156
+   },
+   "z_m": -0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-eb50a9287fe1",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.170994,
+   "value": 1.495222,
+   "values_by_experiment": {
+    "243": 1.420267,
+    "297": 1.748432,
+    "468": 1.373725,
+    "763": 1.438462
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-42285c2e498e",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.169822,
+   "value": 1.500968,
+   "values_by_experiment": {
+    "243": 1.424085,
+    "297": 1.75065,
+    "468": 1.373725,
+    "763": 1.455411
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-f28281eec40a",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.045778,
+   "value": -1.079668,
+   "values_by_experiment": {
+    "243": -1.095743,
+    "297": -1.130026,
+    "468": -1.071809,
+    "763": -1.021096
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-d39b4c59390d",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.028026,
+   "value": -0.143553,
+   "values_by_experiment": {
+    "243": -0.160352,
+    "297": -0.14385,
+    "468": -0.166055,
+    "763": -0.103958
+   },
+   "z_m": 0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-f571cdc044b4",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.033537,
+   "value": -0.298674,
+   "values_by_experiment": {
+    "243": -0.320705,
+    "297": -0.321807,
+    "468": -0.301918,
+    "763": -0.250268
+   },
+   "z_m": 0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-5c27e7ce8915",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.027075,
+   "value": -0.413076,
+   "values_by_experiment": {
+    "243": -0.439061,
+    "468": -0.415138,
+    "763": -0.385029
+   },
+   "z_m": 0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-36f43977fec5",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.070732,
+   "value": -0.58559,
+   "values_by_experiment": {
+    "243": -0.599413,
+    "297": -0.670306,
+    "468": -0.573644,
+    "763": -0.498997
+   },
+   "z_m": 0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-796c4e168bba",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.056048,
+   "value": -0.2748,
+   "values_by_experiment": {
+    "243": -0.255801,
+    "297": -0.352208,
+    "468": -0.271726,
+    "763": -0.219466
+   },
+   "z_m": 0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-e91fd835298b",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.035937,
+   "value": -0.161275,
+   "values_by_experiment": {
+    "243": -0.152717,
+    "297": -0.196494,
+    "468": -0.18115,
+    "763": -0.114738
+   },
+   "z_m": 0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-8088ea47c0da",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.031096,
+   "value": -0.102911,
+   "values_by_experiment": {
+    "243": -0.122173,
+    "297": -0.070442,
+    "468": -0.135863,
+    "763": -0.083166
+   },
+   "z_m": 0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-cf14bb638e02",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.017697,
+   "value": -0.075298,
+   "values_by_experiment": {
+    "243": -0.087812,
+    "297": -0.070442,
+    "468": -0.090575,
+    "763": -0.052364
+   },
+   "z_m": 0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-b2f579cc4cb1",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.020489,
+   "value": -0.007873,
+   "values_by_experiment": {
+    "243": -0.020617,
+    "297": -0.003708,
+    "468": -0.026418,
+    "763": 0.019251
+   },
+   "z_m": 0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-e10058444ca4",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-915d0abd5c36",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.139277,
+   "value": 1.442403,
+   "values_by_experiment": {
+    "243": 1.472063,
+    "297": 1.601958,
+    "468": 1.264262,
+    "763": 1.431328
+   },
+   "z_m": -0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-fb9dc4786b5a",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.144238,
+   "value": 1.444353,
+   "values_by_experiment": {
+    "243": 1.476835,
+    "297": 1.61311,
+    "468": 1.264262,
+    "763": 1.423206
+   },
+   "z_m": -0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-ae54233d917c",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.145318,
+   "value": 1.442507,
+   "values_by_experiment": {
+    "243": 1.474446,
+    "297": 1.615304,
+    "468": 1.264262,
+    "763": 1.416017
+   },
+   "z_m": -0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-44db074da4f9",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.146694,
+   "value": 1.441081,
+   "values_by_experiment": {
+    "243": 1.479218,
+    "297": 1.612673,
+    "468": 1.259842,
+    "763": 1.412589
+   },
+   "z_m": -0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-2f41b15362d5",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.145687,
+   "value": 1.442763,
+   "values_by_experiment": {
+    "243": 1.483991,
+    "297": 1.61311,
+    "468": 1.264262,
+    "763": 1.40969
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-92506fd3062e",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.146082,
+   "value": 1.443327,
+   "values_by_experiment": {
+    "243": 1.483991,
+    "297": 1.610916,
+    "468": 1.259842,
+    "763": 1.418557
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-bf54da30cdaf",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.278369,
+   "value": -1.287416,
+   "values_by_experiment": {
+    "243": -1.089851,
+    "297": -1.698706,
+    "468": -1.153751,
+    "763": -1.207355
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-6b12a260007a",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.177668,
+   "value": -0.27346,
+   "values_by_experiment": {
+    "243": -0.147922,
+    "297": -0.532875,
+    "468": -0.243127,
+    "763": -0.169916
+   },
+   "z_m": 0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-79a5f409aaec",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.190917,
+   "value": -0.421889,
+   "values_by_experiment": {
+    "243": -0.305387,
+    "297": -0.704499,
+    "468": -0.371322,
+    "763": -0.306348
+   },
+   "z_m": 0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-2548cab5156b",
+   "geometry": "conical_diffuser",
+   "n_experiments": 3,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.03149,
+   "value": -0.418058,
+   "values_by_experiment": {
+    "243": -0.381734,
+    "468": -0.43763,
+    "763": -0.434812
+   },
+   "z_m": 0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-c2f4f9174549",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.076546,
+   "value": -0.578867,
+   "values_by_experiment": {
+    "243": -0.505798,
+    "297": -0.680361,
+    "468": -0.592347,
+    "763": -0.536962
+   },
+   "z_m": 0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-7ad92ec15ea3",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.034551,
+   "value": -0.206537,
+   "values_by_experiment": {
+    "243": -0.20041,
+    "297": -0.254587,
+    "468": -0.198922,
+    "763": -0.172228
+   },
+   "z_m": 0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-4b6ce3f1e44e",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.018733,
+   "value": -0.118576,
+   "values_by_experiment": {
+    "243": -0.11452,
+    "297": -0.140462,
+    "468": -0.123774,
+    "763": -0.095548
+   },
+   "z_m": 0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-5469e6483965",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.012953,
+   "value": -0.085262,
+   "values_by_experiment": {
+    "243": -0.08589,
+    "297": -0.083399,
+    "468": -0.101671,
+    "763": -0.070088
+   },
+   "z_m": 0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-0c9d5057cc6c",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.010172,
+   "value": -0.062544,
+   "values_by_experiment": {
+    "243": -0.05726,
+    "297": -0.065842,
+    "468": -0.075148,
+    "763": -0.051927
+   },
+   "z_m": 0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-56a2ac7d2041",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.005291,
+   "value": 0.007751,
+   "values_by_experiment": {
+    "243": 0.014315,
+    "297": 0.004389,
+    "468": 0.002652,
+    "763": 0.009647
+   },
+   "z_m": 0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-272f28daa9b1",
+   "geometry": "conical_diffuser",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-245515a24031",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.921311,
+   "value": 3.849377,
+   "values_by_experiment": {
+    "243": 3.899147,
+    "468": 4.407367,
+    "763": 4.557409,
+    "999": 2.533587
+   },
+   "z_m": -0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-db9baa3e51cd",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.971498,
+   "value": 3.813778,
+   "values_by_experiment": {
+    "243": 3.899147,
+    "468": 4.380995,
+    "763": 4.557409,
+    "999": 2.417563
+   },
+   "z_m": -0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-dc2c4272823d",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 1.135798,
+   "value": 3.737817,
+   "values_by_experiment": {
+    "243": 3.899147,
+    "468": 4.407367,
+    "763": 4.557409,
+    "999": 2.087345
+   },
+   "z_m": -0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-7181b66b42f0",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.751169,
+   "value": 3.30795,
+   "values_by_experiment": {
+    "243": 3.177085,
+    "468": 3.805213,
+    "763": 3.949749,
+    "999": 2.299752
+   },
+   "z_m": -0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-0c70bb51c46b",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.925464,
+   "value": 2.939361,
+   "values_by_experiment": {
+    "243": 2.888256,
+    "468": 3.574126,
+    "763": 3.645925,
+    "999": 1.649136
+   },
+   "z_m": -0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-3e637d4cac45",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.795874,
+   "value": 2.91361,
+   "values_by_experiment": {
+    "243": 3.032671,
+    "468": 3.371528,
+    "763": 3.494007,
+    "999": 1.756234
+   },
+   "z_m": -0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-478fb1bb7c9e",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.175234,
+   "value": 1.261164,
+   "values_by_experiment": {
+    "243": 1.444134,
+    "468": 1.170024,
+    "763": 1.063395,
+    "999": 1.367105
+   },
+   "z_m": -0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-f8855833df2e",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.241599,
+   "value": 0.54783,
+   "values_by_experiment": {
+    "243": 0.577651,
+    "468": 0.440739,
+    "763": 0.303828,
+    "999": 0.869101
+   },
+   "z_m": -0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-211c16fe4e55",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.301476,
+   "value": -0.044615,
+   "values_by_experiment": {
+    "243": 0.0,
+    "468": -0.237694,
+    "763": -0.303828,
+    "999": 0.363063
+   },
+   "z_m": -0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-c7aa1b3f6fdb",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.683591,
+   "value": -0.843731,
+   "values_by_experiment": {
+    "243": -1.155305,
+    "468": -1.185307,
+    "763": -1.215308,
+    "999": 0.180997
+   },
+   "z_m": -0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-8ff10ef310c8",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.621161,
+   "value": -0.874968,
+   "values_by_experiment": {
+    "243": -1.155305,
+    "468": -1.185307,
+    "763": -1.215308,
+    "999": 0.056049
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-a678a12864cc",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.803051,
+   "value": -1.120665,
+   "values_by_experiment": {
+    "243": -1.444134,
+    "468": -1.599538,
+    "763": -1.519133,
+    "999": 0.080146
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-fa036d362379",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.428686,
+   "value": -0.245637,
+   "values_by_experiment": {
+    "243": 0.0,
+    "468": -0.607654,
+    "763": -0.607654,
+    "999": 0.23276
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-ba3ab1c3006b",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.376645,
+   "value": -0.178913,
+   "values_by_experiment": {
+    "243": 0.288826,
+    "468": -0.303828,
+    "763": -0.607654,
+    "999": -0.092996
+   },
+   "z_m": 0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-ffdfe4a300f6",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.216357,
+   "value": -0.177659,
+   "values_by_experiment": {
+    "243": 0.144413,
+    "468": -0.303828,
+    "763": -0.303828,
+    "999": -0.247396
+   },
+   "z_m": 0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-775c0dc4868e",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.17485,
+   "value": -0.152404,
+   "values_by_experiment": {
+    "243": 0.0,
+    "468": -0.303828,
+    "763": -0.303828,
+    "999": -0.001963
+   },
+   "z_m": 0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-c3dda802e4bf",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "sd_between_experiments": 0.000981,
+   "value": -0.000491,
+   "values_by_experiment": {
+    "243": 0.0,
+    "468": 0.0,
+    "763": 0.0,
+    "999": -0.001963
+   },
+   "z_m": 0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-d01932e17ec6",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.167283,
+   "value": 2.176736,
+   "values_by_experiment": {
+    "243": 2.021421,
+    "297": 2.41431,
+    "468": 2.136831,
+    "763": 2.134382
+   },
+   "z_m": -0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-140412d22377",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.895539,
+   "value": 2.543569,
+   "values_by_experiment": {
+    "243": 1.987733,
+    "297": 3.881634,
+    "468": 2.170526,
+    "763": 2.134382
+   },
+   "z_m": -0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-55f4fc8b2cf4",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.941521,
+   "value": 2.490876,
+   "values_by_experiment": {
+    "243": 1.937197,
+    "297": 3.900185,
+    "468": 2.080674,
+    "763": 2.045448
+   },
+   "z_m": -0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-80cbe8ed13cd",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.93501,
+   "value": 2.499377,
+   "values_by_experiment": {
+    "243": 1.970595,
+    "297": 3.900185,
+    "468": 2.081281,
+    "763": 2.045448
+   },
+   "z_m": -0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-c693e57e3153",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.917749,
+   "value": 2.49141,
+   "values_by_experiment": {
+    "243": 2.005167,
+    "297": 3.867725,
+    "468": 2.047303,
+    "763": 2.045448
+   },
+   "z_m": -0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-68a000a6a3a1",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.925891,
+   "value": 2.308052,
+   "values_by_experiment": {
+    "243": 1.802119,
+    "297": 3.696131,
+    "468": 1.866372,
+    "763": 1.867585
+   },
+   "z_m": -0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-3bea07af3749",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.923323,
+   "value": 1.152856,
+   "values_by_experiment": {
+    "243": 0.640117,
+    "297": 2.536747,
+    "468": 0.723097,
+    "763": 0.711463
+   },
+   "z_m": -0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-f810bd6aedfd",
+   "geometry": "sudden_expansion",
+   "n_experiments": 3,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.128837,
+   "value": 0.487014,
+   "values_by_experiment": {
+    "243": 0.631695,
+    "468": 0.384684,
+    "763": 0.444663
+   },
+   "z_m": -0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-e0970477718a",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.709506,
+   "value": 0.73211,
+   "values_by_experiment": {
+    "243": 0.433162,
+    "297": 1.794733,
+    "468": 0.344815,
+    "763": 0.35573
+   },
+   "z_m": -0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-345ae6fb119b",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.661988,
+   "value": 0.637707,
+   "values_by_experiment": {
+    "243": 0.379017,
+    "297": 1.627781,
+    "468": 0.277231,
+    "763": 0.266798
+   },
+   "z_m": -0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-e97ff3617c4f",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.683,
+   "value": 0.456424,
+   "values_by_experiment": {
+    "243": 0.168452,
+    "297": 1.479379,
+    "468": 0.088933,
+    "763": 0.088933
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-2d6cd90cf40b",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.714184,
+   "value": 0.357092,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 1.428367,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-a5bfff0bbfd3",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.042018,
+   "value": -0.060698,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": -0.064926,
+    "468": -0.088933,
+    "763": -0.088933
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-8d8b35fe21af",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.041926,
+   "value": -0.059538,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": -0.060288,
+    "468": -0.088933,
+    "763": -0.088933
+   },
+   "z_m": 0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-00560957305e",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.081726,
+   "value": -0.029207,
+   "values_by_experiment": {
+    "243": 0.084226,
+    "297": -0.023188,
+    "468": -0.088933,
+    "763": -0.088933
+   },
+   "z_m": 0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-cc2f9481e443",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.04661,
+   "value": -0.049104,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": -0.01855,
+    "468": -0.088933,
+    "763": -0.088933
+   },
+   "z_m": 0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-a5f12246b919",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-a72058b2a00f",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.176081,
+   "value": 1.859194,
+   "values_by_experiment": {
+    "243": 1.725211,
+    "297": 2.154478,
+    "468": 1.821618,
+    "763": 1.727301,
+    "999": 1.867364
+   },
+   "z_m": -0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-ef831f349759",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.209098,
+   "value": 1.850459,
+   "values_by_experiment": {
+    "243": 1.696457,
+    "297": 2.213641,
+    "468": 1.821618,
+    "763": 1.727301,
+    "999": 1.793278
+   },
+   "z_m": -0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-cd69e9528851",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.208689,
+   "value": 1.855006,
+   "values_by_experiment": {
+    "243": 1.696457,
+    "297": 2.213641,
+    "468": 1.791258,
+    "763": 1.727301,
+    "999": 1.846372
+   },
+   "z_m": -0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-a6bd46ebbdeb",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.206552,
+   "value": 1.844754,
+   "values_by_experiment": {
+    "243": 1.696457,
+    "297": 2.202208,
+    "468": 1.760896,
+    "763": 1.727301,
+    "999": 1.836905
+   },
+   "z_m": -0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-e0b1b5a07ae1",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.190917,
+   "value": 1.815545,
+   "values_by_experiment": {
+    "243": 1.696457,
+    "297": 2.147905,
+    "468": 1.730537,
+    "763": 1.698024,
+    "999": 1.804803
+   },
+   "z_m": -0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-42f6fe2bac18",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.179662,
+   "value": 1.665955,
+   "values_by_experiment": {
+    "243": 1.552689,
+    "297": 1.980702,
+    "468": 1.609096,
+    "763": 1.551645,
+    "999": 1.635643
+   },
+   "z_m": -0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-09fd080d05ee",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.110458,
+   "value": 0.605084,
+   "values_by_experiment": {
+    "243": 0.546316,
+    "297": 0.794568,
+    "468": 0.607207,
+    "763": 0.556249,
+    "999": 0.52108
+   },
+   "z_m": -0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-cee6c188a008",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.036494,
+   "value": 0.216228,
+   "values_by_experiment": {
+    "243": 0.258781,
+    "468": 0.182162,
+    "763": 0.234211,
+    "999": 0.189758
+   },
+   "z_m": -0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-639268661013",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.083347,
+   "value": 0.249284,
+   "values_by_experiment": {
+    "243": 0.258781,
+    "297": 0.388709,
+    "468": 0.212522,
+    "763": 0.175658,
+    "999": 0.210748
+   },
+   "z_m": -0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-5b641304a2b0",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.070714,
+   "value": 0.167049,
+   "values_by_experiment": {
+    "243": 0.172521,
+    "297": 0.285815,
+    "468": 0.121441,
+    "763": 0.146382,
+    "999": 0.109088
+   },
+   "z_m": -0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-c75caeb68339",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.05467,
+   "value": 0.064432,
+   "values_by_experiment": {
+    "243": 0.057507,
+    "297": 0.157199,
+    "468": 0.03036,
+    "763": 0.058553,
+    "999": 0.01854
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-4e8fe6c88ea0",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.05033,
+   "value": 0.035709,
+   "values_by_experiment": {
+    "243": 0.028754,
+    "297": 0.121471,
+    "468": 0.03036,
+    "763": 0.0,
+    "999": -0.002039
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-2a24a9c548d2",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.014043,
+   "value": -0.004617,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": -0.029276,
+    "999": 0.006192
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-0b193b673cf2",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.012895,
+   "value": -0.006263,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": -0.029276,
+    "999": -0.002039
+   },
+   "z_m": 0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-b51309830b07",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.024339,
+   "value": -0.008066,
+   "values_by_experiment": {
+    "243": 0.028754,
+    "297": 0.0,
+    "468": -0.03036,
+    "763": -0.029276,
+    "999": -0.009448
+   },
+   "z_m": 0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-d2ce1f39c7f9",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 0.015079,
+   "value": -0.013924,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": -0.010004,
+    "468": -0.03036,
+    "763": -0.029276,
+    "999": 1.9e-05
+   },
+   "z_m": 0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-2ba8d6d82ece",
+   "geometry": "sudden_expansion",
+   "n_experiments": 5,
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "sd_between_experiments": 8e-06,
+   "value": 4e-06,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0,
+    "999": 1.9e-05
+   },
+   "z_m": 0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-483f98906f39",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.218601,
+   "value": 1.669991,
+   "values_by_experiment": {
+    "243": 1.689234,
+    "297": 1.969093,
+    "468": 1.548605,
+    "763": 1.473032
+   },
+   "z_m": -0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-bff920324e02",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.22533,
+   "value": 1.685662,
+   "values_by_experiment": {
+    "243": 1.689234,
+    "297": 2.002018,
+    "468": 1.548605,
+    "763": 1.502791
+   },
+   "z_m": -0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-107ddb643509",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.2093,
+   "value": 1.673464,
+   "values_by_experiment": {
+    "243": 1.674548,
+    "297": 1.967912,
+    "468": 1.548605,
+    "763": 1.502791
+   },
+   "z_m": -0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-1b77b97b42fc",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.223267,
+   "value": 1.654168,
+   "values_by_experiment": {
+    "243": 1.659862,
+    "297": 1.964944,
+    "468": 1.533709,
+    "763": 1.458158
+   },
+   "z_m": -0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-69ef61b1c6fb",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.22773,
+   "value": 1.611,
+   "values_by_experiment": {
+    "243": 1.615791,
+    "297": 1.92564,
+    "468": 1.503928,
+    "763": 1.39864
+   },
+   "z_m": -0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-e20fdafe8ba9",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.218528,
+   "value": 1.461077,
+   "values_by_experiment": {
+    "243": 1.483592,
+    "297": 1.755847,
+    "468": 1.355022,
+    "763": 1.249845
+   },
+   "z_m": -0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-a75288c04df0",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.117919,
+   "value": 0.424163,
+   "values_by_experiment": {
+    "243": 0.411292,
+    "297": 0.570946,
+    "468": 0.282918,
+    "763": 0.431495
+   },
+   "z_m": -0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-c4b037060636",
+   "geometry": "sudden_expansion",
+   "n_experiments": 3,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.051036,
+   "value": 0.103595,
+   "values_by_experiment": {
+    "243": 0.132201,
+    "468": 0.044671,
+    "763": 0.133912
+   },
+   "z_m": -0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-93b9eb71de7d",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.065386,
+   "value": 0.150146,
+   "values_by_experiment": {
+    "243": 0.161579,
+    "297": 0.215773,
+    "468": 0.059562,
+    "763": 0.16367
+   },
+   "z_m": -0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-7fdf3fd08d95",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.054292,
+   "value": 0.061599,
+   "values_by_experiment": {
+    "243": 0.073445,
+    "297": 0.113447,
+    "468": -0.01489,
+    "763": 0.074396
+   },
+   "z_m": -0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-c6d949f4e459",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.05062,
+   "value": -0.03192,
+   "values_by_experiment": {
+    "243": -0.029378,
+    "297": 0.005932,
+    "468": -0.104233,
+    "763": 0.0
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-4c27680538ea",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.05266,
+   "value": -0.056594,
+   "values_by_experiment": {
+    "243": -0.044067,
+    "297": -0.018537,
+    "468": -0.134014,
+    "763": -0.029758
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-ffc68f14b3d5",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.056308,
+   "value": -0.068138,
+   "values_by_experiment": {
+    "243": -0.029378,
+    "297": -0.06451,
+    "468": -0.148904,
+    "763": -0.029758
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-f87b4c6e47a4",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.056325,
+   "value": -0.067952,
+   "values_by_experiment": {
+    "243": -0.029378,
+    "297": -0.063768,
+    "468": -0.148904,
+    "763": -0.029758
+   },
+   "z_m": 0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-9b50c7a03111",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.056344,
+   "value": -0.067767,
+   "values_by_experiment": {
+    "243": -0.029378,
+    "297": -0.063027,
+    "468": -0.148904,
+    "763": -0.029758
+   },
+   "z_m": 0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-87f551dd4373",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.022414,
+   "value": -0.048227,
+   "values_by_experiment": {
+    "243": -0.029378,
+    "297": -0.059319,
+    "468": -0.074452,
+    "763": -0.029758
+   },
+   "z_m": 0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-4b2ff44edb9b",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.032
+  },
+  {
+   "anchor_id": "fda-nozzle-64a20d251236",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.044823,
+   "value": 1.496733,
+   "values_by_experiment": {
+    "243": 1.480622,
+    "297": 1.562457,
+    "468": 1.482346,
+    "763": 1.461505
+   },
+   "z_m": -0.09032
+  },
+  {
+   "anchor_id": "fda-nozzle-e0c8217445e8",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.047056,
+   "value": 1.497874,
+   "values_by_experiment": {
+    "243": 1.480622,
+    "297": 1.567021,
+    "468": 1.482346,
+    "763": 1.461505
+   },
+   "z_m": -0.07696
+  },
+  {
+   "anchor_id": "fda-nozzle-2070f654dc24",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.044633,
+   "value": 1.502228,
+   "values_by_experiment": {
+    "243": 1.500235,
+    "297": 1.564828,
+    "468": 1.482346,
+    "763": 1.461505
+   },
+   "z_m": -0.06299
+  },
+  {
+   "anchor_id": "fda-nozzle-5b358342fd57",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.04646,
+   "value": 1.48698,
+   "values_by_experiment": {
+    "243": 1.487993,
+    "297": 1.551221,
+    "468": 1.464809,
+    "763": 1.443896
+   },
+   "z_m": -0.05723
+  },
+  {
+   "anchor_id": "fda-nozzle-9f42c16cf417",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.043657,
+   "value": 1.450107,
+   "values_by_experiment": {
+    "243": 1.452071,
+    "297": 1.509957,
+    "468": 1.429722,
+    "763": 1.408678
+   },
+   "z_m": -0.05149
+  },
+  {
+   "anchor_id": "fda-nozzle-b9d76c0d1434",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.024376,
+   "value": 1.311,
+   "values_by_experiment": {
+    "243": 1.335638,
+    "297": 1.324728,
+    "468": 1.280611,
+    "763": 1.303025
+   },
+   "z_m": -0.04575
+  },
+  {
+   "anchor_id": "fda-nozzle-fa0a7ccb2d01",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.087961,
+   "value": 0.176296,
+   "values_by_experiment": {
+    "243": 0.235901,
+    "297": 0.047406,
+    "468": 0.192968,
+    "763": 0.22891
+   },
+   "z_m": -0.04001
+  },
+  {
+   "anchor_id": "fda-nozzle-c49fa4942461",
+   "geometry": "sudden_expansion",
+   "n_experiments": 3,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.01941,
+   "value": -0.03905,
+   "values_by_experiment": {
+    "243": -0.029339,
+    "468": -0.061399,
+    "763": -0.026413
+   },
+   "z_m": -0.03
+  },
+  {
+   "anchor_id": "fda-nozzle-fbe558d7115e",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.11098,
+   "value": -0.027448,
+   "values_by_experiment": {
+    "243": 0.038916,
+    "297": -0.192695,
+    "468": 0.008771,
+    "763": 0.035217
+   },
+   "z_m": -0.01999
+  },
+  {
+   "anchor_id": "fda-nozzle-a6d95cae975e",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.123095,
+   "value": -0.090461,
+   "values_by_experiment": {
+    "243": -0.018146,
+    "297": -0.27346,
+    "468": -0.052628,
+    "763": -0.017608
+   },
+   "z_m": -0.01001
+  },
+  {
+   "anchor_id": "fda-nozzle-d37be489240b",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.132993,
+   "value": -0.175446,
+   "values_by_experiment": {
+    "243": -0.099829,
+    "297": -0.373539,
+    "468": -0.131569,
+    "763": -0.096846
+   },
+   "z_m": -0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-acddae1ff87c",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.133111,
+   "value": -0.194047,
+   "values_by_experiment": {
+    "243": -0.120209,
+    "297": -0.392413,
+    "468": -0.149112,
+    "763": -0.114455
+   },
+   "z_m": 0.0
+  },
+  {
+   "anchor_id": "fda-nozzle-35f3fe9fd40f",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.045909,
+   "value": -0.174146,
+   "values_by_experiment": {
+    "243": -0.239301,
+    "297": -0.132121,
+    "468": -0.157883,
+    "763": -0.167281
+   },
+   "z_m": 0.00203
+  },
+  {
+   "anchor_id": "fda-nozzle-54d49fa44950",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.018952,
+   "value": -0.156881,
+   "values_by_experiment": {
+    "243": -0.172433,
+    "297": -0.129926,
+    "468": -0.157883,
+    "763": -0.167281
+   },
+   "z_m": 0.008
+  },
+  {
+   "anchor_id": "fda-nozzle-95a337742477",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.021134,
+   "value": -0.157954,
+   "values_by_experiment": {
+    "243": -0.171467,
+    "297": -0.126415,
+    "468": -0.166654,
+    "763": -0.167281
+   },
+   "z_m": 0.016
+  },
+  {
+   "anchor_id": "fda-nozzle-53fe30f2a623",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.016725,
+   "value": -0.098272,
+   "values_by_experiment": {
+    "243": -0.108877,
+    "297": -0.073303,
+    "468": -0.105256,
+    "763": -0.105651
+   },
+   "z_m": 0.024
+  },
+  {
+   "anchor_id": "fda-nozzle-ee9fd7cd081c",
+   "geometry": "sudden_expansion",
+   "n_experiments": 4,
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "sd_between_experiments": 0.0,
+   "value": 0.0,
+   "values_by_experiment": {
+    "243": 0.0,
+    "297": 0.0,
+    "468": 0.0,
+    "763": 0.0
+   },
+   "z_m": 0.032
+  }
+ ],
+ "archives_sha256": {
+  "CD_Re_2000.zip": "9d931249aab7f3688031b60856dedd9de19e238f1ab02f688caca3fb487fa49d",
+  "CD_Re_3500.zip": "e4fc21825322b7e6885c631738207f77e111f870b2cd2d9956584e733c209d3f",
+  "CD_Re_500.zip": "32ac63b390bd04b3c3908bc82c046a2cd2a63513f6f40b05b87f7a94342d3f10",
+  "CD_Re_5000.zip": "81392fc4c14c1c67e70258b6cc322a620ff4494298477b237e6c9d4222875e26",
+  "CD_Re_6500.zip": "4e86d9d3ab26c72f41524e0c9727223b1a276b7f42cc423f3c415e544ac6d2ca",
+  "SE_exp_0500.zip": "c33d8d604c072edd0298890274e9b8d625bb39281e2b691c51dac639aaf95d58",
+  "SE_exp_2000.zip": "b03a1f115eb952c030b94379ac41f85542b39639751c0971162bfd94ca02f7ea",
+  "SE_exp_3500.zip": "abb47dacee13beeb811cdf3514d02eb31fb31da0f7d9bf272cad4f7e2c02d3a1",
+  "SE_exp_5000.zip": "2491e33610bdfff03a259b11e86c9073d5a901c8d6f2bd5d1a46ed186cd82b75",
+  "SE_exp_6500.zip": "5e326233651435b45631fcffd1fd5d972a69725036566600f086667819d2551f"
+ },
+ "conditions": [
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 5.20624e-06,
+   "geometry": "conical_diffuser",
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "throat_dynamic_pressure_pa": 90.628035,
+   "throat_mean_velocity_m_s": 0.414299,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 2.0825e-05,
+   "geometry": "conical_diffuser",
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "throat_dynamic_pressure_pa": 1450.05413,
+   "throat_mean_velocity_m_s": 1.657201,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 3.64437e-05,
+   "geometry": "conical_diffuser",
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "throat_dynamic_pressure_pa": 4440.778588,
+   "throat_mean_velocity_m_s": 2.900097,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 5.20624e-05,
+   "geometry": "conical_diffuser",
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "throat_dynamic_pressure_pa": 9062.803498,
+   "throat_mean_velocity_m_s": 4.142994,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 6.76811e-05,
+   "geometry": "conical_diffuser",
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "throat_dynamic_pressure_pa": 15316.12886,
+   "throat_mean_velocity_m_s": 5.385891,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "468",
+    "763",
+    "999"
+   ],
+   "flow_rate_m3_s": 5.20624e-06,
+   "geometry": "sudden_expansion",
+   "regime": "laminar",
+   "reynolds_throat": 500,
+   "throat_dynamic_pressure_pa": 90.628035,
+   "throat_mean_velocity_m_s": 0.414299,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 2.0825e-05,
+   "geometry": "sudden_expansion",
+   "regime": "transitional",
+   "reynolds_throat": 2000,
+   "throat_dynamic_pressure_pa": 1450.05413,
+   "throat_mean_velocity_m_s": 1.657201,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "flow_rate_m3_s": 3.64437e-05,
+   "geometry": "sudden_expansion",
+   "regime": "turbulent",
+   "reynolds_throat": 3500,
+   "throat_dynamic_pressure_pa": 4440.778588,
+   "throat_mean_velocity_m_s": 2.900097,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 5.20624e-05,
+   "geometry": "sudden_expansion",
+   "regime": "turbulent",
+   "reynolds_throat": 5000,
+   "throat_dynamic_pressure_pa": 9062.803498,
+   "throat_mean_velocity_m_s": 4.142994,
+   "viscosity_pa_s": 0.0035
+  },
+  {
+   "density_kg_m3": 1056.0,
+   "experiments": [
+    "243",
+    "297",
+    "468",
+    "763",
+    "999"
+   ],
+   "experiments_reporting_this_quantity": [
+    "243",
+    "297",
+    "468",
+    "763"
+   ],
+   "flow_rate_m3_s": 6.76811e-05,
+   "geometry": "sudden_expansion",
+   "regime": "turbulent",
+   "reynolds_throat": 6500,
+   "throat_dynamic_pressure_pa": 15316.12886,
+   "throat_mean_velocity_m_s": 5.385891,
+   "viscosity_pa_s": 0.0035
+  }
+ ],
+ "definition": "wall pressure at station z as given in the source files (relative to their own reference), divided by the nominal throat dynamic pressure 0.5 * rho * (Q / (pi * r^2))^2",
+ "n_anchors": 170,
+ "n_datasets": 50,
+ "name": "FDA benchmark nozzle, wall pressure",
+ "quantity": "wall_pressure_over_throat_dynamic_pressure",
+ "rules": {
+  "min_experiments": 3,
+  "sd_between_experiments": "sample standard deviation (n - 1) over the same datasets",
+  "station_decimals": 5,
+  "value": "arithmetic mean over the experiment datasets that report the station",
+  "value_decimals": 6
+ },
+ "schema": "measured-anchor-set/v0",
+ "source": {
+  "commit": "76cdd3423845a398fc75f8121be4130caca4de90",
+  "dataset": "Round Robin 1 Data Sets, Version 2.0 (P. Hariharan, R. A. Malinauskas), doi:10.17917/C78G69",
+  "method_paper": "Hariharan et al., J. Biomech. Eng. 133(4):041002, 2011, doi:10.1115/1.4003440",
+  "path": "Nozzle/Data",
+  "publisher": "U.S. Food and Drug Administration, CDRH, Office of Science and Engineering Laboratories",
+  "repository": "https://github.com/OSEL-DAM/CFD-and-Blood-Damage-Benchmarks",
+  "terms": "public domain (17 U.S.C. 105); this is a derived work, see SOURCE.md"
+ },
+ "units": "dimensionless"
+}

@@ -4,7 +4,7 @@
 
 *Package any computational result into a self-contained bundle that anyone can independently verify offline — no zero-knowledge proving overhead, no distributed-ledger infrastructure, just SHA-256 and one command on any machine.*
 
-[![Tests](https://img.shields.io/badge/Tests-2497%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-2509%20passing-brightgreen.svg)](tests/)
 [![File-input bundles](https://img.shields.io/badge/File--input%20bundles-21%20of%2041-blue.svg)](proof_library/)
 [![Patent Pending](https://img.shields.io/badge/Patent-Pending%20%2363%2F996%2C819-orange.svg)](ppa/README_PPA.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19521091.svg)](https://doi.org/10.5281/zenodo.19521091)
@@ -116,7 +116,7 @@ Level 4 — Intentionally absent A system that can rewrite its own rules provide
 
 Level 4 is missing on purpose. A notary cannot notarize their own documents. A verification system that autonomously adjusts its own success criteria would be circular: it passes because it decided it should pass. The human gate at Level 3 is not a weakness — it is the mechanism that makes everything below it trustworthy.
 
-The learning loop is real, and so is its honesty about its own limits: a pre-2026-04-28 window of the agent-memory record was lost in a working-copy cleanup (the 2026-04-28 data-loss event), and that learning history is unrecoverable. The decision history of that window survives in commits, tags, and `EVOLUTION_LOG.md`, and the verifiable claim surface — 20 claims, 2497 tests, the 5-layer chain — was 100% intact throughout. The gap was detected, audited, and registered rather than hidden, which is itself evidence the protocol's self-application works. The system reads its own coverage reports and decides what to build next — but a human decides whether to change the rules.
+The learning loop is real, and so is its honesty about its own limits: a pre-2026-04-28 window of the agent-memory record was lost in a working-copy cleanup (the 2026-04-28 data-loss event), and that learning history is unrecoverable. The decision history of that window survives in commits, tags, and `EVOLUTION_LOG.md`, and the verifiable claim surface — 20 claims, 2509 tests, the 5-layer chain — was 100% intact throughout. The gap was detected, audited, and registered rather than hidden, which is itself evidence the protocol's self-application works. The system reads its own coverage reports and decides what to build next — but a human decides whether to change the rules.
 
 Full architecture: [docs/EVOLUTIONARY_ARCHITECTURE.md](docs/EVOLUTIONARY_ARCHITECTURE.md)
 
@@ -226,9 +226,21 @@ No GPU. No model access. No network. Works offline on any machine with Python 3.
 
 **Verify a single bundle yourself:**
 ```bash
-python scripts/mg.py verify --pack demos/open_data_demo_01/
-# PASS PASS
+# A bundle that ships with the repository: reference values derived from
+# laboratory measurements of the FDA benchmark nozzle (demos/fda_nozzle_anchors)
+python scripts/mg.py verify --pack demos/fda_nozzle_anchors/bundle
+# PASS
+python demos/fda_nozzle_anchors/build_anchors.py --check   # derive it again, compare byte for byte
+# CHECK: PASS
+
+# Build a bundle with the MTR-1 pipeline, then verify it
+python demos/open_data_demo_01/run_demo.py
+python scripts/mg.py verify --pack demos/open_data_demo_01/pack
+# PASS
 ```
+
+The first bundle is built from laboratory measurements; the inputs of the 20
+claims are generated (`DATA_001`). See [demos/fda_nozzle_anchors](demos/fda_nozzle_anchors/README.md).
 
 ---
 
@@ -360,7 +372,7 @@ Full limitations: `reports/known_faults.yaml` and `SECURITY.md`
 This is not a prototype.
 
 ```
-Tests:           2497 passing (Linux and Windows, both measured in CI)
+Tests:           2509 passing (Linux and Windows, both measured in CI)
 File-input:      51.2% (21 of 41 bundles; inputs generated, not measured: DATA_001)
 Claims:          20 active across 8 domains
 Layers:          5 independent (proven by CERT-11)
@@ -374,7 +386,7 @@ Dependencies:    Python 3.11+ stdlib only (zero external dependencies)
 
 ```bash
 python scripts/steward_audit.py         # STEWARD AUDIT: PASS
-python -m pytest tests/ -q              # 2497 passed (Linux and Windows CI)
+python -m pytest tests/ -q              # 2509 passed (Linux and Windows CI)
 python scripts/deep_verify.py           # ALL 13 TESTS PASSED
 python scripts/agent_evolution.py       # ALL 22 CHECKS PASSED
 ```
@@ -426,7 +438,7 @@ Yehor Bazhynov — inventor, USPTO #63/996,819.
 
 Construction worker by day. Built this after shifts and weekends. No CS degree. No team. No funding.
 
-2497 tests. Patent filed. 60 days.
+2509 tests. Patent filed. 60 days.
 
 There is a deeper paradox here.
 
@@ -513,4 +525,4 @@ Commercial licensing available for organizations building on the protocol.
 
 ---
 
-*MetaGenesis Core v1.0.0-rc1 | 2497 tests | 51.2% file-input | Patent Pending #63/996,819*
+*MetaGenesis Core v1.0.0-rc1 | 2509 tests | 51.2% file-input | Patent Pending #63/996,819*
