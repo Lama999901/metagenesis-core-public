@@ -3,7 +3,7 @@
 > **START HERE:** `python scripts/session_close.py --read` → shows full current state in 5 lines
 
 > Loaded automatically by all GSD agents via CLAUDE.md.
-> Last updated: 2026-04-12 | v1.0.0-rc1 LIVE | 20 templates | 2445 tests
+> Last updated: 2026-04-12 | v1.0.0-rc1 LIVE | 20 templates | 2497 tests
 
 ---
 
@@ -117,7 +117,7 @@ scripts/mg.py                                    ← core verifier, modify caref
 "blockchain"        → "cryptographic hash chain"
 "unforgeable"       → don't use
 "GPT-5"             → doesn't exist
-"100% test success" → "2445 tests PASS"
+"100% test success" → "2497 tests PASS"
 any stale test count → always use current count from system_manifest.json
 any stale version    → always use v1.0.0-rc1
 ```
@@ -128,7 +128,7 @@ any stale version    → always use v1.0.0-rc1
 
 ```bash
 python scripts/steward_audit.py      # → STEWARD AUDIT: PASS
-python -m pytest tests/ -q           # → 2445 passed (2439 + 1 skip on win32)
+python -m pytest tests/ -q           # → 2497 passed (2491 + 1 skip on win32)
 python scripts/deep_verify.py        # → ALL 13 TESTS PASSED
 python scripts/check_stale_docs.py   # → All critical documentation is current
 python scripts/agent_diff_review.py  # → DIFF REVIEW PASSED
@@ -160,12 +160,12 @@ git push origin feat/description
 
 ```
 Date:        2026-04-12
-Tests:       2445 passing (2445 on Linux/CI; 2439 on win32, 1 platform skip)
+Tests:       2497 passing (2497 on Linux/CI; 2491 on win32, 1 platform skip)
 File-input:  51.2% (21 file-input / 20 built-in; inputs generated: DATA_001)
 Templates:   20 domain templates (all have 4-step Step Chain)
 Layers:      5 verification (integrity + semantic + step chain + signing + temporal)
 Checks:      22 (agent_evolution.py)
-Last:        v1.0.0-rc1: SDK, GitHub Action, Zenodo DOI, recursive evolution, 2445 tests, 22 checks, coverage 87%
+Last:        v1.0.0-rc1: SDK, GitHub Action, Zenodo DOI, recursive evolution, 2497 tests, 22 checks, coverage 87%
 Next:        First client $299. Check Zoho SPAM. Update Project Knowledge files in Claude Projects.
 ```
 
@@ -262,7 +262,7 @@ return {
 Layer 1 — SHA-256 integrity    pack_manifest.json           catches: file modified
 Layer 2 — Semantic             _verify_semantic() in mg.py  catches: evidence stripped + hashes recomputed
 Layer 3 — Step Chain           execution_trace + hash       catches: inputs changed, steps reordered
-Layer 4 — Bundle Signing       scripts/mg_sign.py           catches: unauthorized bundle creator
+Layer 4 — Bundle Signing       scripts/mg_sign.py           catches: not signed by the signer's key (needs --fingerprint or --key, FAULT_013)
 Layer 5 — Temporal Commitment  scripts/mg_temporal.py       catches: backdated bundle (NIST Beacon)
 ```
 
@@ -373,7 +373,7 @@ reports/scientific_claim_index.md  ← claim registry
 reports/canonical_state.md  ← authoritative list (LOCKED)
 reports/known_faults.yaml   ← known limitations (SCOPE_001 + ENV_001)
 paper.md + paper.bib        ← JOSS paper (resubmit Sep 2026)
-index.html                  ← site (2445 tests/20 claims/5 layers/8 innovations)
+index.html                  ← site (2497 tests/20 claims/5 layers/8 innovations)
 CONTEXT_SNAPSHOT.md         ← live state for AI agents
 ```
 
@@ -451,5 +451,5 @@ Append to `01-sessions\YYYY-MM-DD.md` after each session.
 ---
 
 *CLAUDE.md v2.2 — 2026-04-12 — MetaGenesis Core v1.0.0-rc1 LIVE*
-*2445 tests | 20 claims | 22 checks | Level 3 autonomous forge ACTIVE*
+*2497 tests | 20 claims | 22 checks | Level 3 autonomous forge ACTIVE*
 *Mission: notary for computations. First client = history.*

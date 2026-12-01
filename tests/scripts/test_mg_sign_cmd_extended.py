@@ -21,8 +21,8 @@ class TestCmdSignBundle:
     def test_cmd_sign_bundle_success(self, tmp_path):
         """Test _cmd_sign_bundle calls sign_bundle and prints result."""
         # Create a fake pack and key
-        pack_path = tmp_path / "bundle.zip"
-        pack_path.write_bytes(b"fake zip")
+        pack_path = tmp_path / "bundle"
+        pack_path.mkdir()
         key_path = tmp_path / "key.json"
         key_path.write_text('{"key": "secret"}')
 
@@ -48,8 +48,8 @@ class TestCmdSignBundle:
 
     def test_cmd_sign_verify_success(self, tmp_path, capsys):
         """Test _cmd_sign_verify calls verify and prints result."""
-        pack_path = tmp_path / "bundle.zip"
-        pack_path.write_bytes(b"fake zip")
+        pack_path = tmp_path / "bundle"
+        pack_path.mkdir()
         key_path = tmp_path / "key.json"
         key_path.write_text('{"key": "secret"}')
 
@@ -65,8 +65,8 @@ class TestCmdSignBundle:
 
     def test_cmd_sign_verify_fail(self, tmp_path, capsys):
         """Test _cmd_sign_verify returns 1 on verification failure."""
-        pack_path = tmp_path / "bundle.zip"
-        pack_path.write_bytes(b"fake zip")
+        pack_path = tmp_path / "bundle"
+        pack_path.mkdir()
         key_path = tmp_path / "key.json"
         key_path.write_text('{"key": "secret"}')
 

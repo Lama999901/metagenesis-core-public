@@ -254,9 +254,11 @@ class TestBundleSigning:
     # ------------------------------------------------------------------
     def test_fingerprint_only_check(self, tmp_path):
         """
-        A verifier without the key can still check the key fingerprint.
-        This proves the bundle was signed by a specific key holder,
-        without revealing the key.
+        A fingerprint is public, so matching it against the string stored in
+        the signature file proves nothing. For an HMAC signature a fingerprint
+        cannot verify anything, and the check must not succeed (FAULT_013).
+        The Ed25519 case, where a fingerprint does verify the signature, is
+        covered in test_security_findings_part2.py.
         """
         bundle, key_data = _make_signed_bundle(tmp_path)
 
@@ -264,8 +266,8 @@ class TestBundleSigning:
             bundle,
             expected_fingerprint=key_data["fingerprint"]
         )
-        assert ok is True, f"Fingerprint check failed: {msg}"
-        assert "FINGERPRINT MATCH" in msg
+        assert ok is False, f"Fingerprint string match must not verify: {msg}"
+        assert "NOT VERIFIED" in msg
 
     def test_wrong_fingerprint_fails(self, tmp_path):
         """Wrong fingerprint → FAIL."""

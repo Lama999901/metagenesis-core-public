@@ -91,8 +91,14 @@ tests/steward/test_cert03_step_chain_verify.py
 
 ### Layer 4 — Bundle Signing (HMAC-SHA256 + Ed25519)
 
-Detects: unauthorized bundle creator (layers 1–3 pass; layer 4 catches it).
+Detects: a bundle that was not signed with the signer's key (layers 1–3 pass;
+layer 4 catches it).
 How: HMAC-SHA256 (shared secret) or Ed25519 (asymmetric) signature over root_hash.
+An Ed25519 signature file carries the public key. The verifier supplies the
+signer's fingerprint (`--fingerprint`) or key file (`--key`); the signature is
+checked under a key that must match it. Without one of them the layer is
+reported as not checked. No key is stored in a bundle, and none is read from one
+(FAULT_013).
 Proven by adversarial tests:
 ```
 tests/steward/test_cert07_bundle_signing.py
@@ -109,7 +115,7 @@ Proven by adversarial tests:
 tests/steward/test_cert10_temporal_attacks.py
 ```
 
-All five layers run on every `mg.py verify --pack bundle.zip`.
+All five layers run on every `mg.py verify --pack bundle.zip`. The signature is checked against a signer only when `--fingerprint` or `--key` is given; a layer that had nothing to check is reported as skipped, not as passed.
 
 ---
 

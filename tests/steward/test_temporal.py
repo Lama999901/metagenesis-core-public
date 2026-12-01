@@ -238,7 +238,7 @@ class TestVerifyTemporalCommitment:
 
         ok, msg = verify_temporal_commitment(pack_dir)
         assert ok is True, f"Expected True, got: {msg}"
-        assert "VALID" in msg
+        assert "record consistent" in msg  # offline: the beacon value is not checked against NIST
 
     def test_verify_valid_degraded(self, tmp_path):
         """TEMP-05: Degraded commitment verifies with advisory."""

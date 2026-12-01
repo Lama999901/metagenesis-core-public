@@ -123,7 +123,7 @@ def verify_temporal_commitment(pack_dir) -> tuple:
 
     # Degraded mode: no binding to check
     if tc["beacon_status"] == "unavailable":
-        return (True, "Temporal: local timestamp only (no beacon proof)")
+        return (True, "Temporal: local timestamp only (self-declared, no beacon proof)")
 
     # Check 2: temporal_binding
     concat = (
@@ -135,7 +135,7 @@ def verify_temporal_commitment(pack_dir) -> tuple:
     if tc["temporal_binding"] != expected_binding:
         return (False, "Temporal: temporal_binding hash mismatch")
 
-    return (True, "Temporal: VALID (beacon-backed)")
+    return (True, "Temporal: record consistent (beacon value not checked against NIST)")
 
 
 def write_temporal_commitment(pack_dir, temporal_data: dict) -> Path:

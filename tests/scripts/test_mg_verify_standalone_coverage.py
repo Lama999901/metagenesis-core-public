@@ -138,7 +138,8 @@ def test_layer3_tampered_evidence(tmp_path):
 def test_layer3_no_evidence_no_index(tmp_path):
     ok, msg = verify_layer3_step_chain(tmp_path)
     assert ok is True
-    assert "verified" in msg.lower()
+    # Nothing to check is a skip, not a verification.
+    assert msg.endswith("(skip)")
 
 
 # ---- _verify_evidence_index tests --------------------------------------------
@@ -153,6 +154,7 @@ def test_evidence_index_valid(tmp_path):
     run_art = {
         "trace_id": "t1",
         "job_snapshot": {
+            "payload": {"kind": "calibration"},
             "result": {
                 "mtr_phase": "MTR-1",
                 "execution_trace": trace,
@@ -163,6 +165,9 @@ def test_evidence_index_valid(tmp_path):
     }
     run_path = runs_dir / "run_001.json"
     run_path.write_text(json.dumps(run_art), encoding="utf-8")
+    # The same rules as scripts/mg.py: the ledger snapshot must exist and the
+    # payload kind must match the index (FAULT_014).
+    (tmp_path / "ledger.jsonl").write_text('{"trace_id": "t1"}\n', encoding="utf-8")
 
     # Create evidence_index.json
     index = {
@@ -217,6 +222,11 @@ def test_evidence_index_missing_job_kind(tmp_path):
     }
     index_path = tmp_path / "evidence_index.json"
     index_path.write_text(json.dumps(index), encoding="utf-8")
+    (tmp_path / "run.json").write_text(json.dumps({
+        "trace_id": "t1", "canary_mode": False,
+        "job_snapshot": {"payload": {"kind": "calibration"}, "result": {"mtr_phase": "MTR-1"}},
+    }), encoding="utf-8")
+    (tmp_path / "ledger.jsonl").write_text('{"trace_id": "t1"}\n', encoding="utf-8")
     ok, msg, info = _verify_evidence_index(tmp_path, index_path)
     assert ok is False
     assert "missing job_kind" in msg
@@ -367,26 +377,31 @@ def test_layer4_with_signature_matching(tmp_path):
     sig = _hmac.new(key_bytes, root_hash.encode("utf-8"), hashlib.sha256).hexdigest()
     fp = hashlib.sha256(key_bytes).hexdigest()
 
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
     sig_data = {
+        "version": "hmac-sha256-v1",
         "signed_root_hash": root_hash,
         "signature": sig,
         "key_fingerprint": fp,
     }
-    (tmp_path / "bundle_signature.json").write_text(
+    (bundle / "bundle_signature.json").write_text(
         json.dumps(sig_data), encoding="utf-8"
     )
-    key_data = {"key_hex": key_hex}
-    (tmp_path / "signing_key.json").write_text(
-        json.dumps(key_data), encoding="utf-8"
+    # The key is supplied by the verifier and lives outside the bundle.
+    key_path = tmp_path / "signing_key.json"
+    key_path.write_text(
+        json.dumps({"version": "hmac-sha256-v1", "key_hex": key_hex}), encoding="utf-8"
     )
     manifest = {"root_hash": root_hash}
-    ok, msg = verify_layer4_signature(tmp_path, manifest)
+    ok, msg = verify_layer4_signature(bundle, manifest, key_path=key_path)
     assert ok is True
     assert "HMAC-SHA256 valid" in msg
 
 
 def test_layer4_signature_root_mismatch(tmp_path):
     sig_data = {
+        "version": "hmac-sha256-v1",
         "signed_root_hash": "a" * 64,
         "signature": "b" * 64,
         "key_fingerprint": "c" * 64,
@@ -401,8 +416,10 @@ def test_layer4_signature_root_mismatch(tmp_path):
 
 
 def test_layer4_signature_no_key(tmp_path):
-    """Signature present but no signing key -- returns pass with fingerprint."""
+    """Signature present but no key supplied: reported as not verified, never as a pass."""
+    from scripts.mg_verify_standalone import layer_status
     sig_data = {
+        "version": "hmac-sha256-v1",
         "signed_root_hash": "a" * 64,
         "signature": "b" * 64,
         "key_fingerprint": "c" * 64,
@@ -412,6 +429,8 @@ def test_layer4_signature_no_key(tmp_path):
     )
     ok, msg = verify_layer4_signature(tmp_path, {"root_hash": "a" * 64})
     assert ok is True
+    assert msg.startswith("NOT VERIFIED")
+    assert layer_status(ok, msg) == "skip"
     assert "fingerprint" in msg.lower()
 
 
@@ -474,7 +493,10 @@ def test_layer5_full_beacon_valid(tmp_path):
     manifest = {"root_hash": root_hash}
     ok, msg = verify_layer5_temporal(tmp_path, manifest)
     assert ok is True
-    assert "NIST Beacon verified" in msg
+    # The beacon value above is invented. The offline check can establish that
+    # the record is consistent, and must not claim more.
+    assert "Record consistent" in msg
+    assert "not checked against NIST" in msg
 
 
 # ---- format_receipt tests ----------------------------------------------------
@@ -486,7 +508,7 @@ def test_format_receipt_with_claim_info(tmp_path):
         ("Layer 2 -- Semantic", True, "Claim MTR-1 verified"),
         ("Layer 3 -- Step Chain", True, "4-step chain verified"),
         ("Layer 4 -- Bundle Signature", True, "HMAC valid"),
-        ("Layer 5 -- Temporal", True, "NIST Beacon verified"),
+        ("Layer 5 -- Temporal", True, "Record consistent; claimed beacon pulse 2026-04-11T00:00:00Z (value not checked against NIST)"),
     ]
     claim_info = {
         "claim_id": "MTR-1",

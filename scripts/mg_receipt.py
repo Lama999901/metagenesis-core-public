@@ -200,13 +200,32 @@ def _determine_pass(claim_result: dict) -> bool:
     return False
 
 
-def format_receipt(claim_result: dict, timestamp: str = None) -> str:
+def _status_lines(layer_results) -> list:
+    """Status lines of a receipt: how many layers were checked, and which were not."""
+    if not layer_results:
+        return ["Status:      PASS -- claim result (bundle layers not checked in this step)"]
+    from scripts.mg_verify_standalone import layer_status
+    skipped = [name for name, ok, detail in layer_results
+               if layer_status(ok, detail) == "skip"]
+    total = len(layer_results)
+    if not skipped:
+        return [f"Status:      PASS -- all {total} verification layers checked"]
+    lines = [f"Status:      PASS -- {total - len(skipped)} of {total} verification layers checked"]
+    lines += [f"Not checked: {name}" for name in skipped]
+    return lines
+
+
+def format_receipt(claim_result: dict, timestamp: str = None, *, layer_results=None) -> str:
     """Format a human-readable verification receipt.
 
     Args:
         claim_result: The full result dict from a claim run (has mtr_phase,
                       result, execution_trace, trace_root_hash).
         timestamp: Optional UTC timestamp string. Defaults to now.
+        layer_results: Optional list of (layer, passed, detail) from the
+                      verification that preceded the receipt. The receipt
+                      states how many layers were checked; without this
+                      argument it claims none.
 
     Returns:
         Formatted receipt string.
@@ -229,13 +248,14 @@ def format_receipt(claim_result: dict, timestamp: str = None) -> str:
         f"Verified:    {timestamp}",
         f"Claim:       {description}",
         f"Result:      {result_summary}",
-        f"Status:      PASS -- all 5 verification layers confirmed",
+        *_status_lines(layer_results),
         f"Anchor:      {anchor_line}",
         f"Chain root:  {chain_root_display}",
         "",
         "To verify independently:",
         "  python mg.py verify --pack bundle.zip",
-        "  Offline. Any machine. No trust required.",
+        "  python mg.py sign verify --pack bundle.zip --fingerprint <signer fingerprint>",
+        "  Offline. Any machine. The fingerprint must come from the signer.",
         "--------------------------------------------",
         "MetaGenesis Core | MIT License",
         "metagenesis-core.dev | PPA #63/996,819",
@@ -285,7 +305,7 @@ def generate_receipt(pack_path: Path, output_dir: Path = None) -> tuple:
         return False, f"Claim {claim_id} did not pass -- no receipt generated", None
 
     # Generate receipt text
-    receipt_text = format_receipt(claim_result)
+    receipt_text = format_receipt(claim_result, layer_results=layer_results)
 
     # Save to file
     trace_root = claim_result.get("trace_root_hash", "unknown")

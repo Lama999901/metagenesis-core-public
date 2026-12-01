@@ -134,7 +134,8 @@ class TestMgClientCLIPaths:
         passed, results = verify_bundle(tmp_path)
         l5 = [r for r in results if "Layer 5" in r[0]]
         assert l5[0][1] is True
-        assert "NIST Beacon" in l5[0][2]
+        # The beacon value above is invented; the offline check must not call it verified.
+        assert "not checked against NIST" in l5[0][2]
 
     def test_verify_bad_temporal_binding(self, tmp_path):
         """Test Layer 5 fails on wrong temporal binding."""
@@ -220,7 +221,7 @@ class TestMgClientCLIPaths:
 
         passed, results = verify_bundle(tmp_path)
         assert passed is False
-        assert "Hash mismatch" in results[0][2]
+        assert "mismatch" in results[0][2]
 
     def test_evidence_bad_json(self, tmp_path):
         """Test Layer 2 fails on corrupt evidence.json."""

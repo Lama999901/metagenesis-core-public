@@ -29,7 +29,7 @@ model or simulation; it does not replace physical validation or measurement.
    - Layer 1: SHA-256 integrity (file modification)
    - Layer 2: Semantic (evidence stripped, hashes recomputed — still caught)
    - Layer 3: Step Chain (execution inputs changed — trace_root_hash breaks)
-   - Layer 4: Bundle Signing (HMAC-SHA256 + Ed25519 — unauthorized creator)
+   - Layer 4: Bundle Signing (HMAC-SHA256 + Ed25519 — checked against the signer's key or fingerprint)
    - Layer 5: Temporal Commitment (NIST Beacon — proves WHEN signed)
 3. Enforces governance: every claim has implementation, every implementation has claim
 4. Detects drift against verified calibration anchors
@@ -122,13 +122,13 @@ Non-provisional filing will consolidate all 10 under a single unified claim fami
 ## How to verify everything works
 
 python scripts/steward_audit.py                              # PASS
-python -m pytest tests/ -q                                   # 2445 passed (2439 + 1 skip on win32)
+python -m pytest tests/ -q                                   # 2497 passed (2491 + 1 skip on win32)
 python demos/open_data_demo_01/run_demo.py                   # PASS PASS
 
 ## Current state (2026-04-12)
 
 - Claims: 20
-- Tests: 2445 passing (2445 on Linux/CI; 2439 on win32 — 1 platform skip)
+- Tests: 2497 passing (2497 on Linux/CI; 2491 on win32 — 1 platform skip)
 - Verification layers: 5 (integrity + semantic + step chain + bundle signing + temporal commitment)
 - Domains: 8 (materials, sysid, data, ml, digital_twin, pharma_biotech, financial_risk, fundamental_physics)
 - Agent checks: 22 (agent_evolution.py)

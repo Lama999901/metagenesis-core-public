@@ -155,7 +155,8 @@ class TestCmdVerify:
         mock_mod = MagicMock(verify_temporal_commitment=MagicMock(return_value=(True, "OK")))
         with patch.dict("sys.modules", {"scripts.mg_temporal": mock_mod}):
             rc = mg_sign.cmd_verify(args)
-        assert rc == 0
+        # HMAC signature: a public fingerprint cannot verify it (FAULT_013).
+        assert rc == 1
 
     def test_verify_no_signature_returns_one(self, tmp_path, capsys):
         pack_dir = tmp_path / "bare"
