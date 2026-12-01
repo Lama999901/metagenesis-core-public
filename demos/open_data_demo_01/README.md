@@ -24,7 +24,7 @@ If you cloned the repo and have Python available, that is all. No API keys, no n
 - The submission pack was built with that evidence.
 - Verification passed: the pack manifest is consistent (file hashes match) and the evidence bundles satisfy the semantic checks (trace_id, job_snapshot, canary_mode, payload.kind, etc.).
 
-So: the computational claim (MTR-1) was run on real open data, and the resulting pack is **tamper-evident**: any change to files or hashes is detected by verify.
+So: the computational claim (MTR-1) was run on the open dataset in `data/` (constructed values, not a laboratory measurement; see `data/SOURCE.md`), and the resulting pack is **tamper-evident**: any change to files or hashes is detected by verify.
 
 ---
 

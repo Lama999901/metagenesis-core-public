@@ -22,7 +22,7 @@
 
 | Parameter | Value |
 |---|---|
-| Tests | **2428 passing** (2428 on Linux/CI; 2422 on win32, 1 platform skip) |
+| Tests | **2445 passing** (2445 on Linux/CI; 2439 on win32, 1 platform skip) |
 | steward_audit | PASS |
 | CI | GREEN |
 | Active claims | **20** |
@@ -30,7 +30,7 @@
 | Innovations | 8 (5 PPA + HMAC signing + Ed25519 signing + temporal commitment) |
 | Domains | 8 |
 | Agent checks | 22 (agent_evolution.py) |
-| Real ratio | 51.2% (21 real / 20 synthetic) |
+| File-input ratio | 51.2% (21 file-input / 20 built-in; inputs generated, not measured: DATA_001) |
 | Coverage | 87.8% |
 | GitHub Release | v1.0.0-rc1 |
 | Adversarial tests | CERT-05 (5 attacks) + CERT-06 (5 scenarios) + CERT-07 (signing) + CERT-08 (reproducibility) + CERT-09 (Ed25519 attacks) + CERT-10 (temporal attacks) + CERT-11 (coordinated multi-vector) + CERT-12 (encoding attacks) |
@@ -101,7 +101,7 @@ Physical anchor scope (SCOPE_001): MTR-1/2/3/4/5/6, DT-FEM-01, DRIFT-01, DT-CALI
 
 ```bash
 python scripts/steward_audit.py          # → STEWARD AUDIT: PASS
-python -m pytest tests/ -q               # → 2428 passed (2422 + 1 skip on win32)
+python -m pytest tests/ -q               # → 2445 passed (2439 + 1 skip on win32)
 python scripts/deep_verify.py            # → ALL 13 TESTS PASSED
 python demos/open_data_demo_01/run_demo.py  # → PASS PASS
 
