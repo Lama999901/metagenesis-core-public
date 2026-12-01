@@ -52,14 +52,21 @@ def cmd_pack_build(args) -> int:
     return _run(cmd)
 
 
-def _verify_pack(pack_dir: Path) -> tuple[bool, str, dict]:
-    """Verify pack. Returns (ok, message, report_dict)."""
+def _verify_pack(pack_dir: Path, *, key_path=None, fingerprint=None) -> tuple[bool, str, dict]:
+    """Verify pack. Returns (ok, message, report_dict).
+
+    key_path / fingerprint identify the signer of a signed pack: the signer's
+    key file, or the SHA-256 fingerprint of the signer's Ed25519 public key.
+    With neither, a signature is checked for consistency with the manifest
+    only and reported as "skip" (signature_ok = None), never as verified.
+    """
     pack_dir = Path(pack_dir)
     report = {
         "version": "v1",
         "pack_root_hash": "",
         "manifest_ok": False,
         "semantic_ok": None,
+        "signature_ok": None,
         "temporal_ok": None,
         "checks": [],
         "errors": [],
@@ -167,19 +174,50 @@ def _verify_pack(pack_dir: Path) -> tuple[bool, str, dict]:
         return False, f"Unlisted file in pack (smuggled): {rel}", report
     report["checks"].append({"name": "no_smuggled_files", "status": "pass"})
 
+    # Layers 2-3. A bundle carries evidence_index.json with run artifacts
+    # (mg pack format), a single evidence.json (SDK / mg_client format), or
+    # both. Every form that is present is checked. Before FAULT_014 the single
+    # evidence.json form was not examined here, so a stripped or broken trace
+    # in an SDK bundle passed this command.
     evidence_index_path = pack_dir / "evidence_index.json"
+    evidence_json_path = pack_dir / "evidence.json"
+    semantic_results = []
     if evidence_index_path.exists():
         ok2, msg2, _ = _verify_semantic(pack_dir, evidence_index_path)
-        report["semantic_ok"] = ok2
-        if ok2:
-            report["checks"].append({"name": "semantic_evidence", "status": "pass"})
-        else:
-            report["checks"].append({"name": "semantic_evidence", "status": "fail", "details": msg2})
-            report["errors"].append(msg2)
-            return False, msg2, report
-    else:
+        semantic_results.append((ok2, msg2))
+    if evidence_json_path.exists() and all(ok for ok, _ in semantic_results):
+        semantic_results.append(_verify_evidence_json(evidence_json_path))
+    if not semantic_results:
         report["semantic_ok"] = None
         report["checks"].append({"name": "semantic_evidence", "status": "skip"})
+    else:
+        failed = [msg for ok, msg in semantic_results if not ok]
+        report["semantic_ok"] = not failed
+        if failed:
+            report["checks"].append({"name": "semantic_evidence", "status": "fail", "details": failed[0]})
+            report["errors"].append(failed[0])
+            return False, failed[0], report
+        report["checks"].append({"name": "semantic_evidence", "status": "pass"})
+
+    # Layer 4: bundle signature. The rules are those of the standalone
+    # verifier, so both tools give the same verdict. A signature that does not
+    # match this manifest, or is broken on its face, fails the pack. Who signed
+    # is established only against a key or fingerprint supplied by the caller;
+    # without one the layer is "skip" (FAULT_013).
+    try:
+        from scripts.mg_verify_standalone import layer_status, verify_layer4_signature
+        sig_ok, sig_msg = verify_layer4_signature(pack_dir, manifest,
+                                                  key_path=key_path, fingerprint=fingerprint)
+        sig_status = layer_status(sig_ok, sig_msg)
+        report["checks"].append({"name": "bundle_signature", "status": sig_status, "details": sig_msg})
+        if sig_status == "fail":
+            report["signature_ok"] = False
+            report["errors"].append(sig_msg)
+            return False, sig_msg, report
+        report["signature_ok"] = True if sig_status == "pass" else None
+    except ImportError:
+        report["checks"].append({"name": "bundle_signature", "status": "skip",
+                                 "details": "mg_verify_standalone not available"})
 
     # Layer 5: Temporal commitment (independent of Layers 1-3)
     # WHY NIST BEACON: Proves WHEN a bundle was signed. Without temporal commitment,
@@ -187,9 +225,12 @@ def _verify_pack(pack_dir: Path) -> tuple[bool, str, dict]:
     try:
         from scripts.mg_temporal import verify_temporal_commitment
         tc_ok, tc_msg = verify_temporal_commitment(pack_dir)
-        report["temporal_ok"] = tc_ok
+        # No temporal record means nothing was checked: "skip", not "pass".
+        tc_absent = not (pack_dir / "temporal_commitment.json").exists()
+        report["temporal_ok"] = None if (tc_ok and tc_absent) else tc_ok
         if tc_ok:
-            report["checks"].append({"name": "temporal_commitment", "status": "pass", "details": tc_msg})
+            report["checks"].append({"name": "temporal_commitment",
+                                     "status": "skip" if tc_absent else "pass", "details": tc_msg})
         else:
             report["checks"].append({"name": "temporal_commitment", "status": "fail", "details": tc_msg})
             report["errors"].append(tc_msg)
@@ -372,6 +413,48 @@ def _verify_semantic(pack_dir: Path, evidence_index_path: Path) -> tuple[bool, s
     return True, "PASS", warnings
 
 
+def _verify_evidence_json(evidence_path: Path) -> tuple[bool, str]:
+    """Semantic and step chain checks for a single-file bundle (SDK / mg_client format).
+
+    The rules are those applied to the same file by
+    scripts/mg_verify_standalone.py, so that both verifiers give the same
+    verdict: the result names its claim and carries a complete 4-step
+    execution trace whose root hash matches the last step.
+    """
+    try:
+        ev = json.loads(evidence_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as e:
+        return False, f"Invalid evidence.json: {e}"
+    if not isinstance(ev, dict):
+        return False, "evidence.json must be an object"
+    for key in ("mtr_phase", "execution_trace", "trace_root_hash"):
+        if key not in ev:
+            return False, f"evidence.json missing required key: {key}"
+    if not isinstance(ev["mtr_phase"], str) or not ev["mtr_phase"]:
+        return False, "evidence.json mtr_phase must be a non-empty string"
+    trace = ev["execution_trace"]
+    claimed_root = ev["trace_root_hash"]
+    if trace is None or claimed_root is None:
+        return False, "evidence.json execution_trace and trace_root_hash must not be null"
+    if not isinstance(trace, list) or len(trace) != 4:
+        got = len(trace) if isinstance(trace, list) else type(trace).__name__
+        return False, f"evidence.json execution_trace must have exactly 4 steps, got {got}"
+    if not all(isinstance(s, dict) for s in trace):
+        return False, "evidence.json execution_trace steps must be objects"
+    step_numbers = [s.get("step") for s in trace]
+    if step_numbers != [1, 2, 3, 4]:
+        return False, f"evidence.json execution_trace steps must be [1, 2, 3, 4], got {step_numbers}"
+    for step in trace:
+        h = step.get("hash", "")
+        if not (isinstance(h, str) and len(h) == 64
+                and all(c in "0123456789abcdef" for c in h)):
+            return False, f"evidence.json execution_trace step {step.get('step')} has invalid hash"
+    if claimed_root != trace[-1].get("hash", ""):
+        return False, ("evidence.json trace_root_hash does not match final "
+                       "execution_trace step hash — Step Chain broken")
+    return True, "PASS"
+
+
 def _verify_chain(packs: list) -> tuple[bool, str, dict]:
     """
     Verify a Cross-Claim Chain: sequence of bundles where each bundle's
@@ -535,12 +618,13 @@ def main():
     steward = sub.add_parser("steward")
     steward_sub = steward.add_subparsers(dest="command", required=True)
     def _write_verification_receipt(receipt_path, pack_path, passed, report):
-        """Write a verification receipt — cryptographic proof that verification was performed.
+        """Write a verification receipt: a record of what this run checked.
 
-        The receipt contains: timestamp, bundle root_hash, result, layer results,
-        and a receipt_hash over the entire contents for integrity.
-        A regulator or auditor can independently verify the receipt wasn't forged
-        by recomputing receipt_hash from the other fields.
+        The receipt contains: timestamp, bundle root_hash, result, the layers
+        that were checked and those that were skipped, and a receipt_hash over
+        the contents. The hash detects accidental corruption of the receipt. It
+        is not a signature: it does not show who ran the verification or when
+        (see docs/SECURITY_MODEL.md, section 3).
         """
         from datetime import datetime, timezone
         import getpass
@@ -555,7 +639,10 @@ def main():
             "bundle_path": str(pack_path),
             "bundle_root_hash": report.get("pack_root_hash", ""),
             "result": "PASS" if passed else "FAIL",
-            "layers_checked": [c["name"] for c in report.get("checks", [])],
+            "layers_checked": [c["name"] for c in report.get("checks", [])
+                               if c.get("status") == "pass"],
+            "layers_skipped": [c["name"] for c in report.get("checks", [])
+                               if c.get("status") == "skip"],
             "errors": report.get("errors", []),
         }
 
@@ -586,13 +673,35 @@ def main():
     pack_verify.set_defaults(func=cmd_pack_verify)
 
     verify_top = sub.add_parser("verify")
-    verify_top.add_argument("--pack", "-p", type=Path, required=True, help="Pack directory to verify")
+    verify_top.add_argument("--pack", "-p", type=Path, required=True, help="Pack to verify: a directory or a .zip file")
+    verify_top.add_argument("--key", "-k", default=None,
+                            help="Signer's key file: also verify the bundle signature against it")
+    verify_top.add_argument("--fingerprint", "-f", default=None,
+                            help="Fingerprint of the signer's Ed25519 key, received from the signer: "
+                                 "also verify the bundle signature against it")
     verify_top.add_argument("--json", "-j", type=Path, default=None, help="Write machine-readable JSON report to path")
     verify_top.add_argument("--receipt", type=Path, default=None,
                             help="Write a verification receipt (proof that verification was performed)")
 
     def _verify_pack_cmd(a):
-        ok, msg, report = _verify_pack(a.pack)
+        # The pack may be a directory or a .zip file of one.
+        key = getattr(a, "key", None)
+        key = Path(key) if isinstance(key, (str, Path)) and str(key) else None
+        fp = getattr(a, "fingerprint", None)
+        fp = fp if isinstance(fp, str) and fp else None
+        if Path(a.pack).is_file():
+            from scripts.mg_verify_standalone import bundle_directory
+            try:
+                with bundle_directory(a.pack) as pack_dir:
+                    ok, msg, report = _verify_pack(pack_dir, key_path=key, fingerprint=fp)
+            except ValueError as e:
+                ok, msg = False, str(e)
+                report = {"version": "v1", "pack_root_hash": "", "manifest_ok": False,
+                          "semantic_ok": None, "temporal_ok": None,
+                          "checks": [{"name": "manifest_exists", "status": "fail"}],
+                          "errors": [str(e)]}
+        else:
+            ok, msg, report = _verify_pack(a.pack, key_path=key, fingerprint=fp)
         json_path = getattr(a, "json", None)
         if json_path is not None:
             out_path = Path(json_path)
@@ -658,7 +767,7 @@ def main():
     sign_verify_cmd = sign_sub.add_parser("verify", help="Verify bundle signature")
     sign_verify_cmd.add_argument("--pack", "-p", required=True, help="Bundle directory")
     sign_verify_cmd.add_argument("--key", "-k", default=None, help="Signing key (full HMAC)")
-    sign_verify_cmd.add_argument("--fingerprint", "-f", default=None, help="Key fingerprint only")
+    sign_verify_cmd.add_argument("--fingerprint", "-f", default=None, help="Signer's key fingerprint (verifies Ed25519 signatures)")
 
     def _cmd_sign_keygen(a):
         key_type = getattr(a, 'type', 'ed25519')
@@ -693,11 +802,16 @@ def main():
 
     def _cmd_sign_verify(a):
         from scripts.mg_sign import verify_bundle_signature
-        ok, msg = verify_bundle_signature(
-            Path(a.pack),
-            key_path=Path(a.key) if a.key else None,
-            expected_fingerprint=getattr(a, 'fingerprint', None),
-        )
+        from scripts.mg_verify_standalone import bundle_directory
+        try:
+            with bundle_directory(a.pack) as pack_dir:
+                ok, msg = verify_bundle_signature(
+                    pack_dir,
+                    key_path=Path(a.key) if a.key else None,
+                    expected_fingerprint=getattr(a, 'fingerprint', None),
+                )
+        except ValueError as e:
+            ok, msg = False, str(e)
         print(msg)
         return 0 if ok else 1
 

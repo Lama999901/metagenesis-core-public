@@ -118,13 +118,26 @@ class TestCreateAndVerifyBundle:
         assert (bundle_dir / "pack_manifest.json").exists()
         assert (bundle_dir / "bundle_signature.json").exists()
         assert (bundle_dir / "temporal_commitment.json").exists()
-        assert (bundle_dir / "signing_key.json").exists()
+        # No key is stored in the bundle (FAULT_013).
+        assert not (bundle_dir / "signing_key.json").exists()
+        sig = json.loads((bundle_dir / "bundle_signature.json").read_text())
+        assert sig["version"] == "ed25519-v1"
+        assert "private_key_hex" not in sig and "key_hex" not in sig
 
         passed, layer_results = verify_bundle(bundle_dir)
         assert passed is True
         assert len(layer_results) == 5
         for name, ok, _ in layer_results:
             assert ok is True, f"{name} failed"
+        # Without the signer's fingerprint the signature layer is not checked ...
+        from scripts.mg_client import layer_status
+        statuses = {name: layer_status(ok, detail) for name, ok, detail in layer_results}
+        assert statuses["Layer 4 - Bundle Signature"] == "skip"
+        # ... and with it, the signature is verified.
+        passed, layer_results = verify_bundle(bundle_dir, fingerprint=sig["key_fingerprint"])
+        statuses = {name: layer_status(ok, detail) for name, ok, detail in layer_results}
+        assert passed is True
+        assert statuses["Layer 4 - Bundle Signature"] == "pass"
 
     def test_full_pipeline_pharma(self, tmp_path):
         result = run_claim("pharma")
@@ -194,7 +207,7 @@ class TestVerifyBundleEdgeCases:
         (tmp_path / "pack_manifest.json").write_text(json.dumps(manifest))
         passed, results = verify_bundle(tmp_path)
         assert passed is False
-        assert "Missing file" in results[0][2]
+        assert "missing" in results[0][2].lower()
 
     def test_tampered_evidence(self, tmp_path):
         result = run_claim("ml")
@@ -297,7 +310,9 @@ class TestSignAndTemporal:
         sig = _sign_bundle(tmp_path)
         assert "signature" in sig
         assert (tmp_path / "bundle_signature.json").exists()
-        assert (tmp_path / "signing_key.json").exists()
+        # The signing key is used once and never written anywhere (FAULT_013).
+        assert not (tmp_path / "signing_key.json").exists()
+        assert "public_key_hex" in sig and "private_key_hex" not in sig
 
     def test_temporal_creates_file(self, tmp_path):
         self._make_bundle(tmp_path)

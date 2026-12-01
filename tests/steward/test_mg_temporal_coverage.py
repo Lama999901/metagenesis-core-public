@@ -144,7 +144,7 @@ def test_verify_valid_beacon_commitment(mock_fetch, tmp_path):
     write_temporal_commitment(tmp_path, tc)
     ok, msg = verify_temporal_commitment(tmp_path)
     assert ok
-    assert "VALID" in msg
+    assert "record consistent" in msg  # offline: the beacon value is not checked against NIST
 
 
 @patch("scripts.mg_temporal._fetch_beacon_pulse", return_value=None)

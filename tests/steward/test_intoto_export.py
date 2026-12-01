@@ -208,22 +208,19 @@ def test_envelope_is_written_outside_the_bundle_and_bundle_still_verifies(pack, 
 
 
 def test_existing_temporal_and_signature_metadata_are_carried(pack, key):
+    from scripts.mg_sign import sign_bundle
     key_path, public_key_hex = key
-    root_hash = json.loads((pack / "pack_manifest.json").read_text(encoding="utf-8"))["root_hash"]
-    (pack / "bundle_signature.json").write_text(
-        json.dumps({"version": "ed25519-v1", "signed_root_hash": root_hash,
-                    "signature": "ab" * 64, "key_fingerprint": "cd" * 32}),
-        encoding="utf-8",
-    )
+    sig = sign_bundle(pack, key_path)
     statement = _statement(export_envelope(pack, key_path))
-    assert statement["predicate"]["bundleSignature"] == {"version": "ed25519-v1", "key_fingerprint": "cd" * 32}
-    # metadata about another root hash is not carried
-    (pack / "bundle_signature.json").write_text(
-        json.dumps({"version": "ed25519-v1", "signed_root_hash": "0" * 64, "key_fingerprint": "cd" * 32}),
-        encoding="utf-8",
-    )
-    assert "bundleSignature" not in _statement(export_envelope(pack, key_path))["predicate"]
-    assert "temporalCommitment" not in _statement(export_envelope(pack, key_path))["predicate"]
+    assert statement["predicate"]["bundleSignature"] == {
+        "version": "ed25519-v1", "key_fingerprint": sig["key_fingerprint"]}
+    assert "temporalCommitment" not in statement["predicate"]
+    # A signature file about another root hash means the bundle was changed
+    # after signing. Such a bundle does not verify, so nothing is exported.
+    stale = dict(sig, signed_root_hash="0" * 64)
+    (pack / "bundle_signature.json").write_text(json.dumps(stale), encoding="utf-8")
+    with pytest.raises(InTotoExportError):
+        export_envelope(pack, key_path)
 
 
 def test_cli_export_and_verify(pack, key, tmp_path):

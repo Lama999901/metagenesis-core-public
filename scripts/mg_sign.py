@@ -47,8 +47,13 @@ Usage:
   # Verify signature
   python scripts/mg_sign.py verify --pack /path/to/bundle --key signing_key.json
 
-  # Verify with public fingerprint only (integrity check without key)
+  # Verify an Ed25519 signature against the signer's fingerprint
+  # (the public key is stored with the signature; its hash must equal <hex>)
   python scripts/mg_sign.py verify --pack /path/to/bundle --fingerprint <hex>
+
+A verification succeeds only after a signature has been checked. Without
+--key or --fingerprint the command fails: a signature file on its own does
+not say who wrote it.
 
 PPA: USPTO #63/996,819 — Innovation #6
 """
@@ -218,6 +223,16 @@ def sign_bundle(pack_dir: Path, key_path: Path) -> dict:
         ),
     }
 
+    if algo == "ed25519":
+        # The public key travels with the signature, so a verifier who was given
+        # only the signer's fingerprint can check the signature itself and not
+        # just compare two strings (FAULT_013).
+        sig_dict["public_key_hex"] = key_data["public_key_hex"]
+        sig_dict["note"] = (
+            "Verify with: python scripts/mg_sign.py verify --pack <dir> "
+            "--fingerprint <signer fingerprint>   (or --key <public key file>)"
+        )
+
     sig_path = pack_dir / SIGNATURE_FILE
     sig_path.write_text(json.dumps(sig_dict, indent=2), encoding="utf-8")
     return sig_dict
@@ -239,13 +254,22 @@ def verify_bundle_signature(
     1. bundle_signature.json exists
     2. signed_root_hash matches current pack_manifest.json root_hash
        (catches: bundle was modified AFTER signing)
-    3. HMAC-SHA256 signature is valid
+    3. the signature is valid under a key the caller vouches for
        (catches: signature was forged without the key)
+
+    The result is True only when step 3 was actually performed:
+      - key_path given: HMAC key, or Ed25519 public/private key file;
+      - expected_fingerprint given: Ed25519 only. The public key stored in
+        the signature file must hash to that fingerprint and the signature
+        must verify under it.
+    With neither, or with a fingerprint for an HMAC signature, the result is
+    False ("NOT VERIFIED").
 
     Args:
         pack_dir: Path to bundle directory
-        key_path: Path to signing key JSON (required for full verification)
-        expected_fingerprint: SHA-256 fingerprint of key (for fingerprint-only check)
+        key_path: Path to the signer's key JSON
+        expected_fingerprint: SHA-256 fingerprint of the signer's public key,
+            obtained from the signer through a channel you trust
 
     Returns:
         (ok: bool, message: str)
@@ -338,7 +362,11 @@ def verify_bundle_signature(
             f"  algorithm:       {sig_data['version']}"
         )
 
-    # --- Fingerprint-only check (no key) ---
+    # --- Fingerprint only: the signer's fingerprint was obtained out of band ---
+    # A fingerprint is public, so comparing it with the string stored in the
+    # signature file proves nothing: anyone can copy it into a forged file.
+    # The signature itself must verify under a public key that hashes to the
+    # expected fingerprint (FAULT_013).
     if expected_fingerprint is not None:
         if sig_data["key_fingerprint"] != expected_fingerprint:
             return False, (
@@ -346,21 +374,63 @@ def verify_bundle_signature(
                 f"  expected:  {expected_fingerprint}\n"
                 f"  in bundle: {sig_data['key_fingerprint']}"
             )
+        ok, why = _verify_embedded_ed25519(sig_data)
+        if ok is None:
+            return False, (
+                "NOT VERIFIED: a fingerprint alone cannot verify this signature.\n"
+                f"  reason: {why}\n"
+                "  Supply the signer's key file with --key."
+            )
+        if not ok:
+            return False, f"SIGNATURE INVALID: {why}"
         return True, (
-            f"FINGERPRINT MATCH (integrity check only — no key provided)\n"
+            f"SIGNATURE VALID (Ed25519, signer pinned by fingerprint)\n"
             f"  root_hash:       {current_root_hash}\n"
             f"  key_fingerprint: {sig_data['key_fingerprint']}\n"
-            f"  note: Provide --key for full HMAC verification"
+            f"  algorithm:       {sig_data['version']}"
         )
 
-    # --- No key, no fingerprint: presence check only ---
-    return True, (
-        f"SIGNATURE PRESENT (presence check only — no key provided)\n"
+    # --- No key, no fingerprint: nothing identifies the signer ---
+    ok, why = _verify_embedded_ed25519(sig_data)
+    if ok is False:
+        return False, f"SIGNATURE INVALID: {why}"
+    return False, (
+        "NOT VERIFIED: no key and no fingerprint supplied.\n"
         f"  root_hash:       {current_root_hash}\n"
-        f"  key_fingerprint: {sig_data['key_fingerprint']}\n"
+        f"  key_fingerprint: {sig_data['key_fingerprint']} (as stated in the bundle, unchecked)\n"
         f"  algorithm:       {sig_data['version']}\n"
-        f"  note: Provide --key for full HMAC verification"
+        "  A signature identifies its signer only against a key or fingerprint that you\n"
+        "  obtained from the signer. Supply --fingerprint <hex> or --key <key file>."
     )
+
+
+def _verify_embedded_ed25519(sig_data: dict):
+    """Check an Ed25519 signature against the public key stored next to it.
+
+    Returns (True, "") when the signature verifies and the embedded key hashes
+    to the stated fingerprint, (False, reason) when it does not, and
+    (None, reason) when the file holds no public key to check against (HMAC
+    signatures, and Ed25519 signatures written before the key was embedded).
+    A True result says the file is self-consistent. It says who signed only
+    when the caller has pinned the fingerprint.
+    """
+    if sig_data.get("version") != "ed25519-v1":
+        return None, "HMAC signatures can be checked only with the shared key"
+    pub_hex = sig_data.get("public_key_hex")
+    if not pub_hex:
+        return None, "this signature file carries no public key (written by an older version)"
+    try:
+        pub_key = bytes.fromhex(pub_hex)
+        sig_bytes = bytes.fromhex(sig_data["signature"])
+    except (ValueError, TypeError):
+        return False, "public key or signature is not valid hex"
+    if hashlib.sha256(pub_key).hexdigest() != sig_data.get("key_fingerprint"):
+        return False, "embedded public key does not match the stated fingerprint"
+    from scripts.mg_ed25519 import verify as ed25519_verify
+    msg = sig_data["signed_root_hash"].encode("utf-8")
+    if not ed25519_verify(pub_key, msg, sig_bytes):
+        return False, "Ed25519 verification failed for the embedded public key"
+    return True, ""
 
 
 # ---------------------------------------------------------------------------
@@ -459,10 +529,21 @@ def cmd_temporal(args):
 
 
 def cmd_verify(args):
+    # The pack may be a directory or a .zip file of one.
+    from scripts.mg_verify_standalone import bundle_directory
+    try:
+        with bundle_directory(args.pack) as pack_dir:
+            return _cmd_verify_dir(args, pack_dir)
+    except ValueError as e:
+        print(str(e))
+        return 1
+
+
+def _cmd_verify_dir(args, pack_dir: Path):
     key_path = getattr(args, "key", None)
     fingerprint = getattr(args, "fingerprint", None)
     ok, msg = verify_bundle_signature(
-        Path(args.pack),
+        pack_dir,
         key_path=Path(key_path) if key_path else None,
         expected_fingerprint=fingerprint,
     )
@@ -473,7 +554,7 @@ def cmd_verify(args):
     # Layer 5: Temporal commitment check
     try:
         from scripts.mg_temporal import verify_temporal_commitment
-        tc_ok, tc_msg = verify_temporal_commitment(Path(args.pack))
+        tc_ok, tc_msg = verify_temporal_commitment(pack_dir)
         print(f"  {tc_msg}")
         if not tc_ok:
             return 1
@@ -507,7 +588,7 @@ def main():
     vr = sub.add_parser("verify", help="Verify a bundle signature")
     vr.add_argument("--pack", "-p", required=True, help="Bundle directory to verify")
     vr.add_argument("--key", "-k", default=None, help="Signing key file (full HMAC verify)")
-    vr.add_argument("--fingerprint", "-f", default=None, help="Key fingerprint (presence check)")
+    vr.add_argument("--fingerprint", "-f", default=None, help="Signer's key fingerprint (verifies Ed25519 signatures)")
     vr.set_defaults(func=cmd_verify)
 
     # temporal

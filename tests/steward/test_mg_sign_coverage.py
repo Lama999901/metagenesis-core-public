@@ -210,8 +210,9 @@ def test_verify_fingerprint_only(tmp_path):
     kp, key = _make_key_file(tmp_path)
     sign_bundle(bundle, kp)
     ok, msg = verify_bundle_signature(bundle, expected_fingerprint=key["fingerprint"])
-    assert ok
-    assert "FINGERPRINT MATCH" in msg
+    # HMAC signature: a public fingerprint cannot verify it (FAULT_013).
+    assert not ok
+    assert "NOT VERIFIED" in msg
 
 
 def test_verify_wrong_fingerprint(tmp_path):
@@ -228,5 +229,6 @@ def test_verify_presence_only(tmp_path):
     kp, _ = _make_key_file(tmp_path)
     sign_bundle(bundle, kp)
     ok, msg = verify_bundle_signature(bundle)
-    assert ok
-    assert "PRESENT" in msg
+    # A signature file on its own does not say who wrote it (FAULT_013).
+    assert not ok
+    assert "NOT VERIFIED" in msg

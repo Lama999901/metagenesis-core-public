@@ -17,11 +17,9 @@ PPA: USPTO #63/996,819
 
 import argparse
 import hashlib
-import hmac
 import io
 import json
 import os
-import secrets
 import shutil
 import sys
 import tempfile
@@ -192,39 +190,47 @@ def _create_pack_manifest(bundle_dir: Path, files_to_include: list) -> dict:
     return manifest
 
 
-def _sign_bundle(bundle_dir: Path) -> dict:
-    """Sign bundle with a fresh HMAC-SHA256 key (Layer 4)."""
-    manifest_path = bundle_dir / "pack_manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+def _sign_bundle(bundle_dir: Path, *, key_path=None) -> dict:
+    """Sign the manifest root hash (Layer 4). No key is ever written into the bundle.
+
+    With key_path the bundle is signed with that key (HMAC or Ed25519), as
+    `mg.py sign bundle` does. Without it, a one-time Ed25519 key is generated,
+    used once and discarded; its public half is stored in the signature file.
+
+    A signature made with a one-time key shows that the bundle was not changed
+    after signing by anyone who lacks that key. It says who signed only to a
+    verifier who received the key fingerprint from the signer through a channel
+    they trust. For a lasting identity, sign with your own key (--key).
+    """
+    from scripts import mg_sign
+
+    if key_path is not None:
+        return mg_sign.sign_bundle(bundle_dir, Path(key_path))
+
+    from scripts.mg_ed25519 import KEY_VERSION, generate_keypair
+    from scripts.mg_ed25519 import sign as ed25519_sign
+
+    manifest = json.loads((bundle_dir / "pack_manifest.json").read_text(encoding="utf-8"))
     root_hash = manifest["root_hash"]
 
-    # Generate ephemeral signing key
-    raw_key = secrets.token_bytes(32)
-    key_hex = raw_key.hex()
-    fingerprint = hashlib.sha256(raw_key).hexdigest()
-
-    # Compute HMAC-SHA256 signature
-    signature = hmac.new(raw_key, root_hash.encode("utf-8"), hashlib.sha256).hexdigest()
+    private_seed, public_key = generate_keypair()
+    signature = ed25519_sign(private_seed, root_hash.encode("utf-8")).hex()
+    del private_seed  # one-time key: the private half is not kept anywhere
 
     sig_dict = {
-        "version": "hmac-sha256-v1",
+        "version": KEY_VERSION,
         "signed_root_hash": root_hash,
         "signature": signature,
-        "key_fingerprint": fingerprint,
+        "key_fingerprint": hashlib.sha256(public_key).hexdigest(),
+        "public_key_hex": public_key.hex(),
+        "note": (
+            "Signed with a one-time Ed25519 key. Verify with: python scripts/mg_sign.py "
+            "verify --pack <dir> --fingerprint <fingerprint received from the signer>"
+        ),
     }
-
-    sig_path = bundle_dir / "bundle_signature.json"
-    sig_path.write_text(json.dumps(sig_dict, indent=2), encoding="utf-8")
-
-    # Save key for verification
-    key_dict = {
-        "version": "hmac-sha256-v1",
-        "key_hex": key_hex,
-        "fingerprint": fingerprint,
-    }
-    key_path = bundle_dir / "signing_key.json"
-    key_path.write_text(json.dumps(key_dict, indent=2), encoding="utf-8")
-
+    (bundle_dir / "bundle_signature.json").write_text(
+        json.dumps(sig_dict, indent=2), encoding="utf-8"
+    )
     return sig_dict
 
 
@@ -253,16 +259,17 @@ def _create_temporal_commitment(bundle_dir: Path) -> dict:
     return tc
 
 
+# The three files that describe the manifest and therefore live outside it.
+# The same set is accepted by every verifier (scripts/mg.py, FAULT_012).
 _EXCLUDED_FROM_MANIFEST = {
     "pack_manifest.json",
     "bundle_signature.json",
-    "signing_key.json",
     "temporal_commitment.json",
 }
 
 
 def _rebuild_manifest(bundle_dir: Path) -> dict:
-    """Rebuild pack_manifest.json (excludes signature/temporal/key -- they reference the manifest, not vice versa)."""
+    """Rebuild pack_manifest.json (excludes signature and temporal record -- they reference the manifest, not vice versa)."""
     all_files = []
     for f in sorted(bundle_dir.rglob("*")):
         if f.is_file() and f.name not in _EXCLUDED_FROM_MANIFEST:
@@ -293,148 +300,71 @@ def _rebuild_manifest(bundle_dir: Path) -> dict:
 
 # ---- Verification -----------------------------------------------------------
 
-def verify_bundle(bundle_dir: Path) -> tuple:
+def verify_bundle(bundle_dir: Path, *, key_path=None, fingerprint=None) -> tuple:
     """
     Verify a bundle through all 5 layers.
     Returns (passed: bool, results: list[tuple[str, bool, str]]).
+
+    The checks are those of scripts/mg_verify_standalone.py, so this tool and
+    the standalone verifier give the same verdict on the same bundle. The
+    signature is checked only against key_path (the signer's key file) or
+    fingerprint (the signer's Ed25519 key fingerprint). A key is never read
+    from inside the bundle. Use layer_status() to tell a checked layer from a
+    skipped one.
     """
+    from scripts import mg_verify_standalone as sv
+
     bundle_dir = Path(bundle_dir)
     results = []
 
-    # Layer 1: SHA-256 integrity
-    manifest_path = bundle_dir / "pack_manifest.json"
-    if not manifest_path.exists():
-        results.append(("Layer 1 - SHA-256 Integrity", False, "pack_manifest.json not found"))
+    ok, msg, manifest = sv.verify_layer1_integrity(bundle_dir)
+    results.append(("Layer 1 - SHA-256 Integrity", ok, msg))
+    if not ok:
         return False, results
 
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-
-    # Check protocol version
-    pv = manifest.get("protocol_version")
-    if pv is None or not isinstance(pv, int) or pv < 1:
-        results.append(("Layer 1 - SHA-256 Integrity", False, "Invalid protocol_version"))
+    ok, msg, _claim_info = sv.verify_layer2_semantic(bundle_dir)
+    results.append(("Layer 2 - Semantic Verification", ok, msg))
+    if not ok:
         return False, results
 
-    # Verify file hashes
-    for entry in manifest.get("files", []):
-        relpath = entry.get("relpath", "")
-        fp = bundle_dir / relpath
-        if not fp.exists():
-            results.append(("Layer 1 - SHA-256 Integrity", False, f"Missing file: {relpath}"))
-            return False, results
-        actual_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
-        if actual_sha != entry.get("sha256", ""):
-            results.append(("Layer 1 - SHA-256 Integrity", False, f"Hash mismatch: {relpath}"))
-            return False, results
-
-    # Verify root hash
-    lines = "\n".join(
-        f"{e['relpath']}:{e['sha256']}"
-        for e in sorted(manifest["files"], key=lambda x: x["relpath"])
-    )
-    actual_root = hashlib.sha256(lines.encode("utf-8")).hexdigest()
-    if actual_root != manifest.get("root_hash", ""):
-        results.append(("Layer 1 - SHA-256 Integrity", False, "Root hash mismatch"))
+    ok, msg = sv.verify_layer3_step_chain(bundle_dir)
+    results.append(("Layer 3 - Step Chain", ok, msg))
+    if not ok:
         return False, results
-    results.append(("Layer 1 - SHA-256 Integrity", True, "All file hashes verified"))
 
-    # Layer 2: Semantic verification
-    evidence_path = bundle_dir / "evidence.json"
-    if evidence_path.exists():
-        try:
-            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-            if "mtr_phase" not in evidence:
-                results.append(("Layer 2 - Semantic Verification", False, "Missing mtr_phase"))
-                return False, results
-            if "execution_trace" not in evidence:
-                results.append(("Layer 2 - Semantic Verification", False, "Missing execution_trace"))
-                return False, results
-            if "trace_root_hash" not in evidence:
-                results.append(("Layer 2 - Semantic Verification", False, "Missing trace_root_hash"))
-                return False, results
-            results.append(("Layer 2 - Semantic Verification", True, f"Claim {evidence['mtr_phase']} verified"))
-        except (json.JSONDecodeError, OSError) as e:
-            results.append(("Layer 2 - Semantic Verification", False, str(e)))
-            return False, results
-    else:
-        results.append(("Layer 2 - Semantic Verification", True, "No evidence file (skip)"))
+    ok, msg = sv.verify_layer4_signature(bundle_dir, manifest,
+                                         key_path=key_path, fingerprint=fingerprint)
+    results.append(("Layer 4 - Bundle Signature", ok, msg))
+    if not ok:
+        return False, results
 
-    # Layer 3: Step Chain
-    if evidence_path.exists():
-        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-        trace = evidence.get("execution_trace", [])
-        claimed_root = evidence.get("trace_root_hash", "")
-        if trace and claimed_root:
-            if len(trace) != 4:
-                results.append(("Layer 3 - Step Chain", False, f"Expected 4 steps, got {len(trace)}"))
-                return False, results
-            steps = [s.get("step") for s in trace]
-            if steps != [1, 2, 3, 4]:
-                results.append(("Layer 3 - Step Chain", False, f"Steps out of order: {steps}"))
-                return False, results
-            final_hash = trace[-1].get("hash", "")
-            if final_hash != claimed_root:
-                results.append(("Layer 3 - Step Chain", False, "trace_root_hash mismatch"))
-                return False, results
-            results.append(("Layer 3 - Step Chain", True, f"4-step chain verified (root: {claimed_root[:16]}...)"))
-        else:
-            results.append(("Layer 3 - Step Chain", True, "No trace present (skip)"))
-    else:
-        results.append(("Layer 3 - Step Chain", True, "No evidence file (skip)"))
+    ok, msg = sv.verify_layer5_temporal(bundle_dir, manifest)
+    results.append(("Layer 5 - Temporal Commitment", ok, msg))
+    if not ok:
+        return False, results
 
-    # Layer 4: Bundle Signature
-    sig_path = bundle_dir / "bundle_signature.json"
-    if sig_path.exists():
-        sig_data = json.loads(sig_path.read_text(encoding="utf-8"))
-        if sig_data.get("signed_root_hash") != manifest["root_hash"]:
-            results.append(("Layer 4 - Bundle Signature", False, "Signed root hash does not match"))
-            return False, results
+    return True, results
 
-        # Try key-based verification
-        key_path = bundle_dir / "signing_key.json"
-        if key_path.exists():
-            key_data = json.loads(key_path.read_text(encoding="utf-8"))
-            key_bytes = bytes.fromhex(key_data["key_hex"])
-            expected_sig = hmac.new(
-                key_bytes, sig_data["signed_root_hash"].encode("utf-8"), hashlib.sha256
-            ).hexdigest()
-            if not hmac.compare_digest(sig_data["signature"], expected_sig):
-                results.append(("Layer 4 - Bundle Signature", False, "HMAC verification failed"))
-                return False, results
-            results.append(("Layer 4 - Bundle Signature", True, f"HMAC-SHA256 valid (key: {sig_data['key_fingerprint'][:16]}...)"))
-        else:
-            results.append(("Layer 4 - Bundle Signature", True, f"Signature present (fingerprint: {sig_data.get('key_fingerprint', '?')[:16]}...)"))
-    else:
-        results.append(("Layer 4 - Bundle Signature", True, "No signature (skip)"))
 
-    # Layer 5: Temporal Commitment
-    tc_path = bundle_dir / "temporal_commitment.json"
-    if tc_path.exists():
-        tc = json.loads(tc_path.read_text(encoding="utf-8"))
-        expected_pre = hashlib.sha256(manifest["root_hash"].encode("utf-8")).hexdigest()
-        if tc.get("pre_commitment_hash") != expected_pre:
-            results.append(("Layer 5 - Temporal Commitment", False, "Pre-commitment hash mismatch"))
-            return False, results
+def layer_status(passed: bool, detail: str) -> str:
+    """'pass', 'fail' or 'skip' for one layer result (see mg_verify_standalone.layer_status)."""
+    from scripts import mg_verify_standalone as sv
+    return sv.layer_status(passed, detail)
 
-        if tc.get("beacon_status") == "unavailable":
-            ts = tc.get("local_timestamp", "unknown")
-            results.append(("Layer 5 - Temporal Commitment", True, f"Local timestamp: {ts}"))
-        else:
-            concat = (
-                tc["pre_commitment_hash"]
-                + tc["beacon_output_value"]
-                + tc["beacon_timestamp"]
-            )
-            expected_binding = hashlib.sha256(concat.encode("utf-8")).hexdigest()
-            if tc.get("temporal_binding") != expected_binding:
-                results.append(("Layer 5 - Temporal Commitment", False, "Temporal binding mismatch"))
-                return False, results
-            results.append(("Layer 5 - Temporal Commitment", True, f"NIST Beacon verified ({tc['beacon_timestamp']})"))
-    else:
-        results.append(("Layer 5 - Temporal Commitment", True, "No temporal commitment (skip)"))
 
-    all_passed = all(ok for _, ok, _ in results)
-    return all_passed, results
+def _signer_fingerprint(bundle_dir: Path):
+    """Fingerprint stated in a bundle's signature file, or None.
+
+    Only the party that has just signed the bundle may rely on this value.
+    Anyone else must get the fingerprint from the signer, not from the bundle.
+    """
+    sig_path = Path(bundle_dir) / "bundle_signature.json"
+    if not sig_path.exists():
+        return None
+    try:
+        return json.loads(sig_path.read_text(encoding="utf-8")).get("key_fingerprint")
+    except (json.JSONDecodeError, OSError):
+        return None
 
 
 # ---- Print helpers ----------------------------------------------------------
@@ -451,17 +381,18 @@ def _print_layer_results(results: list):
     print(f"\n{B}  Verification Results{X}")
     print(f"  {'=' * 60}")
     for name, passed, detail in results:
-        icon = f"{G}PASS{X}" if passed else f"{R}FAIL{X}"
+        status = layer_status(passed, detail)
+        icon = {"pass": f"{G}PASS{X}", "fail": f"{R}FAIL{X}", "skip": f"{Y}SKIP{X}"}[status]
         print(f"  [{icon}] {name}")
         print(f"         {DIM}{detail}{X}")
     print(f"  {'=' * 60}")
 
 
-def _print_receipt(claim_result: dict, bundle_dir: Path = None):
+def _print_receipt(claim_result: dict, bundle_dir: Path = None, *, layer_results=None):
     """Print and optionally save a verification receipt after PASS."""
     try:
         from scripts.mg_receipt import format_receipt, generate_receipt
-        receipt_text = format_receipt(claim_result)
+        receipt_text = format_receipt(claim_result, layer_results=layer_results)
         print(f"\n{receipt_text}")
 
         # Save receipt to reports/receipts/ if bundle_dir provided
@@ -478,7 +409,19 @@ def _print_receipt(claim_result: dict, bundle_dir: Path = None):
         print(f"  {DIM}(Receipt generation skipped: {e}){X}")
 
 
-def _print_summary(domain: str, claim_result: dict, bundle_dir: Path, all_passed: bool):
+def _checked_note(layer_results) -> str:
+    """One line saying how many layers were actually checked."""
+    if not layer_results:
+        return "Bundle verified."
+    skipped = [n for n, ok, d in layer_results if layer_status(ok, d) == "skip"]
+    if not skipped:
+        return f"All {len(layer_results)} layers verified. Bundle is tamper-evident."
+    return (f"{len(layer_results) - len(skipped)} of {len(layer_results)} layers checked; "
+            f"not checked: {'; '.join(skipped)}.")
+
+
+def _print_summary(domain: str, claim_result: dict, bundle_dir: Path, all_passed: bool,
+                   *, layer_results=None):
     claim_id = claim_result.get("mtr_phase", "?")
     result = claim_result.get("result", {})
     passed = result.get("pass", False)
@@ -493,7 +436,7 @@ def _print_summary(domain: str, claim_result: dict, bundle_dir: Path, all_passed
 
     if all_passed:
         print(f"\n  {G}{B}  VERIFICATION: PASS  {X}")
-        print(f"  {DIM}All 5 layers verified. Bundle is tamper-evident.{X}")
+        print(f"  {DIM}{_checked_note(layer_results)}{X}")
     else:
         print(f"\n  {R}{B}  VERIFICATION: FAIL  {X}")
     print()
@@ -523,13 +466,14 @@ def run_claim(domain: str, user_data_path: str = None) -> dict:
     return func(**params)
 
 
-def create_bundle(claim_result: dict, output_dir: str = None) -> Path:
+def create_bundle(claim_result: dict, output_dir: str = None, *, key_path: str = None) -> Path:
     """Create a signed, timestamped verification bundle from a claim result.
 
-    Architecture: manifest covers evidence files only. Signature, temporal
-    commitment, and signing key are *about* the manifest (they reference its
+    Architecture: manifest covers evidence files only. The signature and the
+    temporal commitment are *about* the manifest (they reference its
     root_hash) and are therefore excluded from the manifest itself. This avoids
-    circular dependency.
+    circular dependency. No signing key is written into the bundle; pass
+    key_path to sign with your own key instead of a one-time key.
     """
     if output_dir:
         bundle_dir = Path(output_dir)
@@ -547,7 +491,7 @@ def create_bundle(claim_result: dict, output_dir: str = None) -> Path:
     _rebuild_manifest(bundle_dir)
 
     # Sign the manifest root_hash (Layer 4)
-    _sign_bundle(bundle_dir)
+    _sign_bundle(bundle_dir, key_path=key_path)
 
     # Temporal commitment referencing root_hash (Layer 5)
     _create_temporal_commitment(bundle_dir)
@@ -578,10 +522,13 @@ def demo_pipeline() -> int:
     print(f"        Bundle: {bundle_dir}")
 
     # Step 3: Sign bundle
-    print(f"\n  {C}[3/5]{X} Bundle signed (HMAC-SHA256)")
-    sig_path = bundle_dir / "bundle_signature.json"
-    sig = json.loads(sig_path.read_text(encoding="utf-8"))
-    print(f"        Key fingerprint: {sig['key_fingerprint'][:32]}...")
+    print(f"\n  {C}[3/5]{X} Bundle signed (Ed25519, one-time key)")
+    # This process signed the bundle a moment ago, so it may take the
+    # fingerprint from the signature file. A third party must receive the
+    # fingerprint from the signer instead.
+    signer_fp = _signer_fingerprint(bundle_dir)
+    print(f"        Key fingerprint: {signer_fp[:32]}...")
+    print(f"        {DIM}Give the full fingerprint to whoever verifies the bundle.{X}")
 
     # Step 4: Temporal commitment
     print(f"\n  {C}[4/5]{X} Temporal commitment created")
@@ -592,14 +539,14 @@ def demo_pipeline() -> int:
 
     # Step 5: Verify all 5 layers
     print(f"\n  {C}[5/5]{X} Verifying bundle (all 5 layers)...")
-    all_passed, layer_results = verify_bundle(bundle_dir)
+    all_passed, layer_results = verify_bundle(bundle_dir, fingerprint=signer_fp)
 
     _print_layer_results(layer_results)
-    _print_summary("ml", result, bundle_dir, all_passed)
+    _print_summary("ml", result, bundle_dir, all_passed, layer_results=layer_results)
 
     # Generate verification receipt on PASS
     if all_passed:
-        _print_receipt(result)
+        _print_receipt(result, layer_results=layer_results)
 
     # Clean up demo bundle
     if bundle_dir.exists():
@@ -611,6 +558,12 @@ def demo_pipeline() -> int:
 def cmd_demo(args) -> int:
     """Run demo mode."""
     return demo_pipeline()
+
+
+def _str_arg(args, name: str):
+    """A CLI argument as a string, or None when it is absent or not a string."""
+    value = getattr(args, name, None)
+    return value if isinstance(value, str) and value else None
 
 
 def cmd_domain(args) -> int:
@@ -642,16 +595,27 @@ def cmd_domain(args) -> int:
     print(f"  Claim result: {G + 'PASS' + X if claim_passed else R + 'FAIL' + X}")
 
     out_dir = output or str(Path.cwd() / "bundle")
-    bundle_dir = create_bundle(result, output_dir=out_dir)
+    key_path = _str_arg(args, "key")
+    bundle_dir = create_bundle(result, output_dir=out_dir, key_path=key_path)
     print(f"  Bundle:       {bundle_dir}")
 
-    all_passed, layer_results = verify_bundle(bundle_dir)
+    # This process signed the bundle a moment ago, so it knows the signer.
+    signer_fp = _signer_fingerprint(bundle_dir)
+    if key_path:
+        all_passed, layer_results = verify_bundle(bundle_dir, key_path=key_path)
+    else:
+        all_passed, layer_results = verify_bundle(bundle_dir, fingerprint=signer_fp)
     _print_layer_results(layer_results)
-    _print_summary(domain, result, bundle_dir, all_passed)
+    _print_summary(domain, result, bundle_dir, all_passed, layer_results=layer_results)
+    if signer_fp:
+        print(f"  Signer fingerprint: {signer_fp}")
+        print(f"  {DIM}Give it to whoever verifies the bundle, through a channel they trust:{X}")
+        print(f"  {DIM}  python scripts/mg_verify_standalone.py {bundle_dir} --fingerprint {signer_fp}{X}")
+        print()
 
     # Generate verification receipt on PASS
     if all_passed:
-        _print_receipt(result, bundle_dir)
+        _print_receipt(result, bundle_dir, layer_results=layer_results)
 
     return 0 if all_passed else 1
 
@@ -667,18 +631,31 @@ def cmd_verify(args) -> int:
     print(f"  {B}Verifying bundle:{X} {bundle_dir}")
     print()
 
-    all_passed, layer_results = verify_bundle(bundle_dir)
+    from scripts.mg_verify_standalone import bundle_directory
+    try:
+        with bundle_directory(bundle_dir) as unpacked:
+            return _verify_and_report(args, unpacked)
+    except ValueError as e:
+        print(f"  {R}ERROR:{X} {e}")
+        return 1
+
+
+def _verify_and_report(args, bundle_dir: Path) -> int:
+    """Verify the bundle in bundle_dir (already unpacked if it came as a zip) and print the result."""
+    all_passed, layer_results = verify_bundle(
+        bundle_dir, key_path=_str_arg(args, "key"), fingerprint=_str_arg(args, "fingerprint")
+    )
     _print_layer_results(layer_results)
 
     if all_passed:
         print(f"\n  {G}{B}  VERIFICATION: PASS  {X}")
-        print(f"  {DIM}All layers verified. Bundle is tamper-evident.{X}")
+        print(f"  {DIM}{_checked_note(layer_results)}{X}")
 
         # Generate verification receipt on PASS
         evidence_path = bundle_dir / "evidence.json"
         if evidence_path.exists():
             claim_result = json.loads(evidence_path.read_text(encoding="utf-8"))
-            _print_receipt(claim_result, bundle_dir)
+            _print_receipt(claim_result, bundle_dir, layer_results=layer_results)
     else:
         print(f"\n  {R}{B}  VERIFICATION: FAIL  {X}")
         for name, ok, detail in layer_results:
@@ -712,6 +689,15 @@ def main() -> int:
     parser.add_argument(
         "--verify", type=str, default=None,
         help="Path to bundle directory to verify",
+    )
+    parser.add_argument(
+        "--key", type=str, default=None,
+        help="Key file: signs a new bundle with your own key, or checks the "
+             "signature of the bundle given to --verify",
+    )
+    parser.add_argument(
+        "--fingerprint", type=str, default=None,
+        help="With --verify: fingerprint of the signer's Ed25519 key, received from the signer",
     )
 
     args = parser.parse_args()

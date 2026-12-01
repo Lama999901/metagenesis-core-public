@@ -28,9 +28,12 @@ execution sequence. Tampering any step breaks the chain.
 Proven: `tests/steward/test_cert03_step_chain_verify.py::test_tampered_trace_root_hash_fails`
 
 **Layer 4 — Bundle Signing (HMAC-SHA256 + Ed25519)**
-Detects unauthorized bundle creator even when layers 1–3 all pass.
-Dual-algorithm: HMAC-SHA256 for shared-secret workflows, Ed25519
-for asymmetric third-party auditor verification.
+Detects a bundle not signed with the signer's key, even when layers
+1–3 all pass. Dual-algorithm: HMAC-SHA256 for shared-secret workflows,
+Ed25519 for asymmetric third-party auditor verification. The signature
+is checked against a fingerprint or key that the verifier obtained from
+the signer (`--fingerprint`, `--key`); without one the layer is
+reported as not checked (FAULT_013).
 Proven: `tests/steward/test_cert07_bundle_signing.py` + `tests/steward/test_cert09_ed25519_attacks.py`
 
 **Layer 5 — Temporal Commitment (NIST Randomness Beacon)**
@@ -55,7 +58,7 @@ Proven: `tests/steward/test_cert11_*` + `tests/steward/test_cert12_*`
 | Cross-domain substitution | Submit ML bundle as pharma claim | Layer 2 (Semantic) | CERT-05 |
 | Canary laundering | Present non-authoritative run as authoritative | Layer 2 (Semantic) | CERT-05 |
 | Anchor chain reversal | Skip intermediate claim in physical chain | Layer 3 (Step Chain) | CERT-05 |
-| Unauthorized creator | Attacker builds valid bundle without signing key | Layer 4 (Signing) | CERT-07, CERT-09 |
+| Unauthorized creator | Attacker builds valid bundle without signing key | Layer 4 (Signing), given the signer's fingerprint or key | CERT-07, CERT-09, F4 |
 | Key type confusion | Use HMAC key for Ed25519 or vice versa | Layer 4 (Signing) | CERT-09 |
 | Backdating | Claim bundle was created at earlier time | Layer 5 (Temporal) | CERT-10 |
 | Beacon manipulation | Tamper with NIST Beacon pre-commitment | Layer 5 (Temporal) | CERT-10 |

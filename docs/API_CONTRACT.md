@@ -6,9 +6,13 @@ CLI entry point: `python scripts/mg.py <group> <command> [options]`
 
 ## Commands
 
-### verify --pack PATH
+### verify --pack PATH [--fingerprint FP | --key PATH]
 
 Verify a bundle with all 5 layers. Primary command for third-party auditors.
+PATH is a bundle directory or a `.zip` of one. With `--fingerprint` (the signer's
+Ed25519 key fingerprint, obtained from the signer) or `--key` (the signer's key
+file) the signature is verified in the same run; without either, the signature
+layer is reported as `skip` and `signature_ok` is `null` in the JSON report.
 
 ```bash
 python scripts/mg.py verify --pack bundle_dir/
@@ -65,7 +69,7 @@ Sign a bundle with a signing key.
 
 ### sign verify --pack PATH [--key PATH | --fingerprint FP]
 
-Verify a bundle signature. Use `--key` for HMAC, `--fingerprint` for Ed25519.
+Verify a bundle signature. Use `--key` for HMAC. For Ed25519 use `--fingerprint` (the signature file carries the public key, which must hash to the fingerprint) or `--key` with the public key file. The command fails when it has nothing to verify against: a signature file alone does not say who wrote it. Ed25519 signatures written before 2026-12-01 carry no public key and need `--key`.
 
 ---
 
@@ -123,7 +127,7 @@ Verify a bundle signature. Use `--key` for HMAC, `--fingerprint` for Ed25519.
 | 1 | SHA-256 integrity | File modified after bundle generation |
 | 2 | Semantic | Evidence stripped and hashes recomputed |
 | 3 | Step Chain | Inputs changed, steps reordered or skipped |
-| 4 | Bundle Signing | Unauthorized bundle creator |
+| 4 | Bundle Signing | Not signed by the signer's key (needs `--fingerprint` or `--key`) |
 | 5 | Temporal Commitment | Backdated bundle (NIST Beacon) |
 
 ---

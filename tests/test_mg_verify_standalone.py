@@ -97,7 +97,9 @@ def _build_valid_bundle(tmp_path, claim_id="ML_BENCH-01"):
     (bundle_dir / "bundle_signature.json").write_text(
         json.dumps(sig, indent=2), encoding="utf-8"
     )
-    (bundle_dir / "signing_key.json").write_text(
+    # The key is kept outside the bundle. A key inside the bundle would be an
+    # unlisted file (rejected by Layer 1) and would prove nothing (FAULT_013).
+    (bundle_dir.parent / "signing_key.json").write_text(
         json.dumps({
             "version": "hmac-sha256-v1",
             "key_hex": raw_key.hex(),
@@ -398,7 +400,7 @@ class TestLayer4Signature:
     def test_valid_signature(self, tmp_path):
         bundle = _build_valid_bundle(tmp_path)
         manifest = json.loads((bundle / "pack_manifest.json").read_text(encoding="utf-8"))
-        ok, msg = verify_layer4_signature(bundle, manifest)
+        ok, msg = verify_layer4_signature(bundle, manifest, key_path=bundle.parent / "signing_key.json")
         assert ok
         assert "HMAC-SHA256 valid" in msg
 
@@ -421,9 +423,15 @@ class TestLayer4Signature:
             json.dumps(sig), encoding="utf-8"
         )
         manifest = json.loads((bundle / "pack_manifest.json").read_text(encoding="utf-8"))
-        ok, msg = verify_layer4_signature(bundle, manifest)
+        ok, msg = verify_layer4_signature(bundle, manifest, key_path=bundle.parent / "signing_key.json")
         assert not ok
         assert "failed" in msg.lower()
+        # Without the key nothing can be checked, and the layer must say so
+        # instead of reporting a pass (FAULT_013).
+        from scripts.mg_verify_standalone import layer_status
+        ok, msg = verify_layer4_signature(bundle, manifest)
+        assert layer_status(ok, msg) == "skip"
+        assert msg.startswith("NOT VERIFIED")
 
 
 # ---- Layer 5 Tests --------------------------------------------------------
@@ -567,7 +575,7 @@ class TestCLI:
             capture_output=True, text=True, timeout=10,
         )
         assert result.returncode == 0
-        assert "1.0.0" in result.stdout
+        assert "1.1.0" in result.stdout
 
 
 # ---- Symlink Attack Test ---------------------------------------------------

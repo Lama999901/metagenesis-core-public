@@ -8,8 +8,16 @@ branding:
 
 inputs:
   bundle_path:
-    description: 'Path to the bundle directory to verify'
+    description: 'Path to the bundle to verify: a directory or a .zip file'
     required: true
+  fingerprint:
+    description: "SHA-256 fingerprint of the signer's Ed25519 public key, obtained from the signer. Without it (or key_path) the signature layer is reported as skipped, not as verified."
+    required: false
+    default: ''
+  key_path:
+    description: "Path to the signer's key file (HMAC key, or Ed25519 public key). Alternative to fingerprint."
+    required: false
+    default: ''
   fail_on_fail:
     description: 'Fail the step if verification fails (default: true)'
     required: false
@@ -51,14 +59,27 @@ runs:
     - name: Verify bundle
       id: verify
       shell: bash
+      env:
+        MG_BUNDLE_PATH: ${{ inputs.bundle_path }}
+        MG_FINGERPRINT: ${{ inputs.fingerprint }}
+        MG_KEY_PATH: ${{ inputs.key_path }}
       run: |
-        BUNDLE_PATH="${{ inputs.bundle_path }}"
+        BUNDLE_PATH="$MG_BUNDLE_PATH"
         VERIFIER="${{ runner.temp }}/mg_verify_standalone.py"
         REPORT_JSON="${{ runner.temp }}/mg_report.json"
 
-        # Run verification with JSON output and receipt
-        python "$VERIFIER" "$BUNDLE_PATH" --json "$REPORT_JSON" --receipt > "${{ runner.temp }}/mg_output.txt" 2>&1
+        # Who signed the bundle is checked only against a fingerprint or key
+        # supplied here. Without one the signature layer is reported as skipped.
+        SIGNER_ARGS=()
+        if [ -n "$MG_FINGERPRINT" ]; then SIGNER_ARGS+=(--fingerprint "$MG_FINGERPRINT"); fi
+        if [ -n "$MG_KEY_PATH" ]; then SIGNER_ARGS+=(--key "$MG_KEY_PATH"); fi
+
+        # Run verification with JSON output and receipt. A FAIL verdict exits
+        # non-zero; that must not end this script before the outputs are set.
+        set +e
+        python "$VERIFIER" "$BUNDLE_PATH" "${SIGNER_ARGS[@]}" --json "$REPORT_JSON" --receipt > "${{ runner.temp }}/mg_output.txt" 2>&1
         EXIT_CODE=$?
+        set -e
 
         # Parse JSON report for structured outputs
         if [ -f "$REPORT_JSON" ]; then

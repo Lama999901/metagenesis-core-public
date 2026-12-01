@@ -44,7 +44,7 @@ This checks all 5 verification layers:
 - **Layer 1** -- SHA-256 integrity (file modification detection)
 - **Layer 2** -- Semantic verification (evidence stripping detection)
 - **Layer 3** -- Step Chain (computation input/order tampering detection)
-- **Layer 4** -- Bundle Signing (unauthorized creator detection)
+- **Layer 4** -- Bundle Signing (checked when you pass `--fingerprint` or `--key`; otherwise reported as skipped)
 - **Layer 5** -- Temporal Commitment (backdating detection)
 
 If any layer fails, the bundle is compromised. No partial passes.

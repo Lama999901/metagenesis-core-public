@@ -44,7 +44,7 @@ Run all 5 verification layers on a bundle:
 | 1 -- SHA-256 Integrity | File modified after packing |
 | 2 -- Semantic | Evidence stripped + hashes recomputed |
 | 3 -- Step Chain | Inputs changed, steps reordered |
-| 4 -- Bundle Signature | Unauthorized bundle creator |
+| 4 -- Bundle Signature | Not signed by the signer's key (needs `fingerprint=` or `key_path=`) |
 | 5 -- Temporal Commitment | Backdated bundle (NIST Beacon) |
 
 ```python
@@ -125,6 +125,7 @@ Dataclass returned by `verify()` and `verify_chain()`:
 | `timestamp` | `str` | ISO 8601 UTC timestamp |
 | `claim_id` | `str\|None` | Claim identifier |
 | `trace_root_hash` | `str\|None` | Computation chain hash |
+| `skipped` | `list` | Layers that did not fail but were not checked: nothing to check, or a signature with no `fingerprint=` / `key_path=` supplied. A layer listed here was not verified, even though its entry in `layers` is `True` |
 
 ## GitHub Action Usage
 
@@ -133,8 +134,13 @@ Any repository can verify MetaGenesis bundles in CI/CD:
 ```yaml
 - uses: Lama999901/metagenesis-core-public/.github/actions/verify-bundle@main
   with:
-    bundle_path: ./results/bundle
+    bundle_path: ./results/bundle          # a directory or a .zip
+    fingerprint: ${{ vars.BUNDLE_SIGNER_FINGERPRINT }}   # optional, see below
 ```
+
+`fingerprint` is the SHA-256 fingerprint of the signer's Ed25519 public key, which
+you received from the signer. With it the signature is verified. Without it (or
+`key_path`) the signature layer is reported as `skip` in `layers_json`.
 
 Full example:
 
@@ -202,13 +208,17 @@ job = run_certificate(
 # 2. Pack into a verifiable bundle
 bundle = client.pack(job, "output/ml_benchmark")
 
-# 3. Sign it (proves who created the bundle)
-client.sign(bundle, "signing_key.json")
+# 3. Sign it. The call returns the fingerprint of your key: give it to
+#    whoever verifies the bundle, through a channel they trust.
+fingerprint = client.sign(bundle, "signing_key.json")
 
 # 4. Verify — anyone can do this, offline, in 60 seconds
-result = client.verify(bundle)
+result = client.verify(bundle, fingerprint=fingerprint)
 print(f"Passed: {result.passed}")   # True
-print(f"Layers: {result.layers}")   # All 5 layers verified
+print(f"Layers: {result.layers}")   # no layer failed
+print(f"Skipped: {result.skipped}") # layers that had nothing to check, e.g. ['temporal']
+#    Without fingerprint= (or key_path=) the signature is not checked and
+#    'signature' appears in result.skipped.
 print(f"Claim:  {result.claim_id}") # ML_BENCH-01
 ```
 

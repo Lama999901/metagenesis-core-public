@@ -42,7 +42,7 @@ Your computation runs
                 ├── Layer 1: integrity (SHA-256 — detects file changes)
                 ├── Layer 2: semantic  (detects content removal/substitution)
                 ├── Layer 3: step chain (detects execution tampering)
-                ├── Layer 4: signing   (Ed25519/HMAC — unauthorized creator)
+                ├── Layer 4: signing   (Ed25519/HMAC — not signed by the signer's key)
                 └── Layer 5: temporal  (NIST Beacon — backdated bundles)
                          │
                          ▼
@@ -263,7 +263,7 @@ DT-FEM-01 and DRIFT-01 support anchor_hash for Cross-Claim Chain.
 | `test_cert05_adversarial_gauntlet.py` | 5 attacks: Strip+Recompute, Single-Bit, Cross-Domain, Canary Laundering, Chain Reversal |
 | `test_cert06_real_world_scenarios.py` | 5 real-world proofs: honest team, cherry-picker, physical anchor, audit trail, reproducibility crisis |
 
-2445 tests total. steward_audit PASS.
+2497 tests total. steward_audit PASS.
 
 ---
 

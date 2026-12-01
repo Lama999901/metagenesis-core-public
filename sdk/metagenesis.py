@@ -46,6 +46,10 @@ class VerificationResult:
     timestamp: str = ""
     claim_id: Optional[str] = None
     trace_root_hash: Optional[str] = None
+    # Layers that did not fail but were not checked either: nothing to check,
+    # or a signature with no key or fingerprint supplied. A key in `layers`
+    # that is True and also listed here was NOT verified.
+    skipped: list = field(default_factory=list)
 
 
 class MetaGenesisClient:
@@ -71,13 +75,20 @@ class MetaGenesisClient:
     # verify: Run 5-layer verification on a bundle
     # ------------------------------------------------------------------
 
-    def verify(self, bundle_path: str) -> VerificationResult:
+    def verify(self, bundle_path: str, *, key_path: Optional[str] = None,
+               fingerprint: Optional[str] = None) -> VerificationResult:
         """Verify a bundle through all 5 verification layers.
 
         Uses mg_verify_standalone.py (zero-dependency, offline).
 
         Args:
             bundle_path: Path to the bundle directory.
+            key_path: The signer's key file (HMAC key, or Ed25519 public key).
+            fingerprint: SHA-256 fingerprint of the signer's Ed25519 public
+                key, received from the signer.
+
+        The signature is checked only against key_path or fingerprint. With
+        neither, the signature layer is reported in `skipped`, not verified.
 
         Returns:
             VerificationResult with layer-by-layer results.
@@ -93,14 +104,15 @@ class MetaGenesisClient:
 
         # Try direct import first (faster, no subprocess overhead)
         try:
-            return self._verify_direct(bundle_dir)
+            return self._verify_direct(bundle_dir, key_path=key_path, fingerprint=fingerprint)
         except Exception:
             pass
 
         # Fallback: subprocess with --json
-        return self._verify_subprocess(bundle_dir)
+        return self._verify_subprocess(bundle_dir, key_path=key_path, fingerprint=fingerprint)
 
-    def _verify_direct(self, bundle_dir: Path) -> VerificationResult:
+    def _verify_direct(self, bundle_dir: Path, *, key_path: Optional[str] = None,
+                       fingerprint: Optional[str] = None) -> VerificationResult:
         """Verify by importing mg_verify_standalone directly."""
         # Add repo root to path temporarily
         root_str = str(self._root)
@@ -108,19 +120,23 @@ class MetaGenesisClient:
         if added:
             sys.path.insert(0, root_str)
         try:
-            from scripts.mg_verify_standalone import verify_bundle
-            all_passed, results = verify_bundle(bundle_dir)
+            from scripts.mg_verify_standalone import layer_status, verify_bundle
+            all_passed, results = verify_bundle(bundle_dir, key_path=key_path,
+                                                fingerprint=fingerprint)
         finally:
             if added and root_str in sys.path:
                 sys.path.remove(root_str)
 
         layers = {}
+        skipped = []
         reason_parts = []
         for name, ok, detail in results:
             layer_key = _layer_name_to_key(name)
             layers[layer_key] = ok
             if not ok:
                 reason_parts.append(f"{name}: {detail}")
+            elif layer_status(ok, detail) == "skip":
+                skipped.append(layer_key)
 
         # Extract claim info
         claim_id = None
@@ -142,9 +158,11 @@ class MetaGenesisClient:
             timestamp=_now_iso(),
             claim_id=claim_id,
             trace_root_hash=trace_root,
+            skipped=skipped,
         )
 
-    def _verify_subprocess(self, bundle_dir: Path) -> VerificationResult:
+    def _verify_subprocess(self, bundle_dir: Path, *, key_path: Optional[str] = None,
+                           fingerprint: Optional[str] = None) -> VerificationResult:
         """Verify via subprocess (fallback when direct import fails)."""
         import tempfile
 
@@ -154,9 +172,14 @@ class MetaGenesisClient:
             json_path = tmp.name
 
         try:
+            cmd = [sys.executable, str(self._standalone), str(bundle_dir),
+                   "--json", json_path]
+            if key_path:
+                cmd += ["--key", str(key_path)]
+            if fingerprint:
+                cmd += ["--fingerprint", str(fingerprint)]
             proc = subprocess.run(
-                [sys.executable, str(self._standalone), str(bundle_dir),
-                 "--json", json_path],
+                cmd,
                 capture_output=True,
                 text=True,
                 timeout=120,
@@ -191,9 +214,12 @@ class MetaGenesisClient:
 
         all_passed = report.get("result") == "PASS"
         layers = {}
+        skipped = []
         for layer in report.get("layers", []):
             key = _layer_name_to_key(layer.get("name", ""))
-            layers[key] = layer.get("status") == "pass"
+            layers[key] = layer.get("status") != "fail"
+            if layer.get("status") == "skip":
+                skipped.append(key)
 
         return VerificationResult(
             passed=all_passed,
@@ -201,6 +227,7 @@ class MetaGenesisClient:
             reason="PASS" if all_passed else report.get("result", "FAIL"),
             bundle_path=str(bundle_dir),
             timestamp=report.get("timestamp", _now_iso()),
+            skipped=skipped,
         )
 
     # ------------------------------------------------------------------

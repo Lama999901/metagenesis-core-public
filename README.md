@@ -4,7 +4,7 @@
 
 *Package any computational result into a self-contained bundle that anyone can independently verify offline — no zero-knowledge proving overhead, no distributed-ledger infrastructure, just SHA-256 and one command on any machine.*
 
-[![Tests](https://img.shields.io/badge/Tests-2445%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-2497%20passing-brightgreen.svg)](tests/)
 [![File-input bundles](https://img.shields.io/badge/File--input%20bundles-21%20of%2041-blue.svg)](proof_library/)
 [![Patent Pending](https://img.shields.io/badge/Patent-Pending%20%2363%2F996%2C819-orange.svg)](ppa/README_PPA.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19521091.svg)](https://doi.org/10.5281/zenodo.19521091)
@@ -92,10 +92,12 @@ Each layer catches attacks that all previous layers miss. This is not a claim. I
 | **1. SHA-256 Integrity** | Any file modified after packaging | CERT-01 |
 | **2. Semantic** | Evidence stripped, hashes recomputed | CERT-02 |
 | **3. Step Chain** | Inputs changed, steps reordered, results fabricated | CERT-03 |
-| **4. Signing** (HMAC + Ed25519) | Unauthorized bundle creator, forged signatures | CERT-07, CERT-09 |
+| **4. Signing** (HMAC + Ed25519) | A signature that is not from the signer's key (checked with `--fingerprint` or `--key`) | CERT-07, CERT-09 |
 | **5. Temporal** (NIST Beacon) | Backdated bundles | CERT-10 |
 
 No subset of four layers catches all attacks. CERT-11 proves this with coordinated multi-vector attacks. CERT-12 adds encoding attacks: BOM injection, null bytes, homoglyphs, truncated JSON.
+
+A layer that had nothing to check (no signature, no temporal record, or a signature with no `--fingerprint` / `--key` supplied) is reported as SKIP, never as PASS. Who signed a bundle is established only against a fingerprint or key that you obtained from the signer: see [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md).
 
 ---
 
@@ -114,7 +116,7 @@ Level 4 — Intentionally absent A system that can rewrite its own rules provide
 
 Level 4 is missing on purpose. A notary cannot notarize their own documents. A verification system that autonomously adjusts its own success criteria would be circular: it passes because it decided it should pass. The human gate at Level 3 is not a weakness — it is the mechanism that makes everything below it trustworthy.
 
-The learning loop is real, and so is its honesty about its own limits: a pre-2026-04-28 window of the agent-memory record was lost in a working-copy cleanup (the 2026-04-28 data-loss event), and that learning history is unrecoverable. The decision history of that window survives in commits, tags, and `EVOLUTION_LOG.md`, and the verifiable claim surface — 20 claims, 2445 tests, the 5-layer chain — was 100% intact throughout. The gap was detected, audited, and registered rather than hidden, which is itself evidence the protocol's self-application works. The system reads its own coverage reports and decides what to build next — but a human decides whether to change the rules.
+The learning loop is real, and so is its honesty about its own limits: a pre-2026-04-28 window of the agent-memory record was lost in a working-copy cleanup (the 2026-04-28 data-loss event), and that learning history is unrecoverable. The decision history of that window survives in commits, tags, and `EVOLUTION_LOG.md`, and the verifiable claim surface — 20 claims, 2497 tests, the 5-layer chain — was 100% intact throughout. The gap was detected, audited, and registered rather than hidden, which is itself evidence the protocol's self-application works. The system reads its own coverage reports and decides what to build next — but a human decides whether to change the rules.
 
 Full architecture: [docs/EVOLUTIONARY_ARCHITECTURE.md](docs/EVOLUTIONARY_ARCHITECTURE.md)
 
@@ -151,6 +153,9 @@ MetaGenesis Core is not a tool you run separately. It is infrastructure that emb
 - uses: Lama999901/metagenesis-core-public/.github/actions/verify-bundle@main
   with:
     bundle_path: ./results/bundle.zip
+    # fingerprint of the signer's key, received from the signer; without it
+    # the signature layer is reported as skipped, not as verified
+    fingerprint: ${{ vars.BUNDLE_SIGNER_FINGERPRINT }}
 ```
 
 Every PR that touches computational results now produces a cryptographic proof. No configuration. No dependencies. No accounts.
@@ -355,7 +360,7 @@ Full limitations: `reports/known_faults.yaml` and `SECURITY.md`
 This is not a prototype.
 
 ```
-Tests:           2445 passing (2445 on Linux/CI; 2439 on win32 — 1 platform skip)
+Tests:           2497 passing (Linux and Windows, both measured in CI)
 File-input:      51.2% (21 of 41 bundles; inputs generated, not measured: DATA_001)
 Claims:          20 active across 8 domains
 Layers:          5 independent (proven by CERT-11)
@@ -369,7 +374,7 @@ Dependencies:    Python 3.11+ stdlib only (zero external dependencies)
 
 ```bash
 python scripts/steward_audit.py         # STEWARD AUDIT: PASS
-python -m pytest tests/ -q              # 2445 passed (2439 + 1 skip on win32)
+python -m pytest tests/ -q              # 2497 passed (Linux and Windows CI)
 python scripts/deep_verify.py           # ALL 13 TESTS PASSED
 python scripts/agent_evolution.py       # ALL 22 CHECKS PASSED
 ```
@@ -405,7 +410,7 @@ Full details: `COMMERCIAL.md`
 | 3 | Policy-Gate Immutable Anchors | CI blocks modification of locked evidence paths. No key custody. | Filed in PPA |
 | 4 | Dual-Mode Canary Pipeline | One interface, two modes, identical computation. Authority isolated to metadata. | Filed in PPA |
 | 5 | Step Chain + Cross-Claim Chain | 4-step cryptographic trace per claim. Upstream hashes embed in downstream claims. | Post-filing implemented |
-| 6 | Bundle Signing (HMAC + Ed25519) | Proves WHO created the bundle. Dual-algorithm for shared-secret and asymmetric scenarios. | Post-filing implemented |
+| 6 | Bundle Signing (HMAC + Ed25519) | Shows who signed the bundle, to a verifier who holds the signer's key or fingerprint. Dual-algorithm for shared-secret and asymmetric scenarios. | Post-filing implemented |
 | 7 | Temporal Commitment (NIST Beacon) | Proves WHEN a bundle was signed. Pre-commitment prevents backdating. | Post-filing implemented |
 | 8 | 5-Layer Independence Proof | Formal proof that no subset of four layers catches all attacks. | Post-filing implemented |
 | 9 | Self-Verifying Recursive Learning Layer | The protocol's own learning record is verified by the same 5-layer chain it applies to external claims. Loss or modification is mechanically detectable. | Architecturally designed — see [docs/INNOVATION_09_SELF_VERIFYING_LEARNING.md](docs/INNOVATION_09_SELF_VERIFYING_LEARNING.md) — v3.2.0 implementation target |
@@ -421,7 +426,7 @@ Yehor Bazhynov — inventor, USPTO #63/996,819.
 
 Construction worker by day. Built this after shifts and weekends. No CS degree. No team. No funding.
 
-2445 tests. Patent filed. 60 days.
+2497 tests. Patent filed. 60 days.
 
 There is a deeper paradox here.
 
@@ -508,4 +513,4 @@ Commercial licensing available for organizations building on the protocol.
 
 ---
 
-*MetaGenesis Core v1.0.0-rc1 | 2445 tests | 51.2% file-input | Patent Pending #63/996,819*
+*MetaGenesis Core v1.0.0-rc1 | 2497 tests | 51.2% file-input | Patent Pending #63/996,819*

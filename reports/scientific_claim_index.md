@@ -322,7 +322,7 @@ Each layer catches attacks that the other 4 miss. Independence proven by
 | 1 | SHA-256 Integrity | File modified after packaging | `pack_manifest.json root_hash` |
 | 2 | Semantic | Evidence stripped, hashes recomputed | `test_cert02` |
 | 3 | Step Chain | Computation inputs changed, steps reordered | `test_cert03` |
-| 4 | Bundle Signing | Unauthorized bundle creator, signature tampering | `test_cert07` + `test_cert09` |
+| 4 | Bundle Signing | Not signed by the signer's key (checked with `--fingerprint` or `--key`, FAULT_013) | `test_cert07` + `test_cert09` |
 | 5 | Temporal Commitment | Backdated bundles, timestamp forgery | `test_cert10` |
 
 ### Ed25519 Asymmetric Signing (Innovation #6 upgrade)
@@ -431,4 +431,4 @@ before beacon) prevents backdating.
 
 ---
 
-*Index authority: MetaGenesis Core / SCI-01 v1.0 — 20 claims, 2445 tests. Append new claims as sections.*
+*Index authority: MetaGenesis Core / SCI-01 v1.0 — 20 claims, 2497 tests. Append new claims as sections.*
