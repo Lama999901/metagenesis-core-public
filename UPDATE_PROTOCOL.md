@@ -67,6 +67,18 @@ Select-String "OLD_N claims" index.html, README.md, llms.txt, CONTEXT_SNAPSHOT.m
 
 ### 🧪 NEW TESTS (no new claim)
 
+**Move the count with the script, not with a text replace:**
+```bash
+python -m pytest tests/ -q                           # measure NEW
+python scripts/sync_test_count.py OLD NEW --check    # read what would change
+python scripts/sync_test_count.py OLD NEW
+```
+A plain replace of the number also rewrites longer numbers that contain it: on
+2026-06-15 it turned the price `%24299` in the purchase link of index.html into
+`%24289`. The script replaces the count only where it stands alone, leaves
+dated records alone, and moves the rules of check_stale_docs.py in the same run.
+The checklist below is what it covers; read its output before committing.
+
 ```
 [ ] system_manifest.json → test_count update
 [ ] check_stale_docs.py → required strings update (MANDATORY in same PR)

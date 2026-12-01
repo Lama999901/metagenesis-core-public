@@ -216,4 +216,4 @@ Study these before adding your own claim:
 
 ---
 
-*How to Add a Claim v1.0 — 2026-03-30 — MetaGenesis Core — 20 claims, 2509 tests*
+*How to Add a Claim v1.0 — 2026-03-30 — MetaGenesis Core — 20 claims, 2575 tests*

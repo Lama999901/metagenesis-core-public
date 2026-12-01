@@ -154,7 +154,7 @@ You know:
 - 20 verification claims across 8 domains (ML, pharma, finance, materials, \
   digital twin, physics, systems, agent)
 - 5 verification layers: SHA-256 integrity, semantic, step chain, bundle \
-  signing (HMAC-SHA256), temporal commitment
+  signing (Ed25519, or HMAC-SHA256 with a shared key), temporal commitment
 - Price: $299 per verification bundle
 - Physical anchor principle: where physical constants exist (kB, NA, E), \
   the verification chain is grounded in measured reality
@@ -292,6 +292,27 @@ def _detect_language(text: str) -> str:
     return "en"
 
 
+def _signer_fingerprint(bundle_dir):
+    """Fingerprint stated in the signature file of a bundle this process has just signed, or None."""
+    try:
+        sig_path = Path(bundle_dir) / "bundle_signature.json"
+        return json.loads(sig_path.read_text(encoding="utf-8")).get("key_fingerprint")
+    except (OSError, ValueError, AttributeError, TypeError):
+        return None
+
+
+def _layers_sentence(layer_results) -> str:
+    """One sentence for the explanation prompt: which layers were actually checked."""
+    from scripts.mg_verify_standalone import layer_status
+    total = len(layer_results)
+    skipped = [name for name, ok, detail in layer_results
+               if layer_status(ok, detail) == "skip"]
+    if not skipped:
+        return f"All {total} layers were checked and passed."
+    return (f"{total - len(skipped)} of {total} layers were checked and passed; "
+            f"not checked: {'; '.join(skipped)}. Tell the user which layers were not checked.")
+
+
 def run_onboarding(api_key: str, mock_mode: bool = False,
                    mock_input: str = None, mock_responses: list = None):
     """Run the full 3-step onboarding flow.
@@ -306,6 +327,7 @@ def run_onboarding(api_key: str, mock_mode: bool = False,
         dict with session results (domain, claim, passed, language, session_hash)
     """
     from scripts.mg_client import run_claim, create_bundle, verify_bundle
+    from scripts.mg_verify_standalone import layer_status
 
     # Generate anonymous session hash
     session_id = os.urandom(16).hex()
@@ -402,14 +424,18 @@ def run_onboarding(api_key: str, mock_mode: bool = False,
             output_dir=str(REPO_ROOT / "_onboard_bundle" / session_hash),
         )
 
-        # Verify all 5 layers
-        all_passed, layer_results = verify_bundle(bundle_dir)
+        # Verify the bundle. This process has just signed it, so the signature
+        # is checked against the fingerprint of that key; anyone else must get
+        # the fingerprint from the signer, not from the bundle (FAULT_013).
+        all_passed, layer_results = verify_bundle(
+            bundle_dir, fingerprint=_signer_fingerprint(bundle_dir))
 
-        # Print layer results
+        # Print layer results. A layer with nothing to check is SKIP, not PASS.
+        icons = {"pass": f"{G}PASS{X}", "fail": f"{R}FAIL{X}", "skip": f"{Y}SKIP{X}"}
         print(f"  {B}Verification Results{X}")
         print(f"  {'=' * 50}")
         for name, ok, detail in layer_results:
-            icon = f"{G}PASS{X}" if ok else f"{R}FAIL{X}"
+            icon = icons[layer_status(ok, detail)]
             print(f"  [{icon}] {name}")
             print(f"         {DIM}{detail}{X}")
         print(f"  {'=' * 50}")
@@ -426,7 +452,7 @@ def run_onboarding(api_key: str, mock_mode: bool = False,
     if all_passed:
         result_prompt = (
             f"The verification PASSED for domain {domain} (claim {claim}). "
-            f"All 5 layers verified successfully. "
+            f"{_layers_sentence(layer_results)} "
             f"Explain this result to the user in their language. "
             f"Emphasize: their computation is now cryptographically certified, "
             f"tamper-evident, and independently verifiable by any third party "

@@ -2,7 +2,7 @@
 
 MetaGenesis Core is a verification protocol that makes computational results tamper-evident and independently auditable. One command tells you if an evidence bundle is authentic: `PASS` or `FAIL`.
 
-**Version:** v1.0.0-rc1 | **Tests:** 2423 | **Claims:** 20 | **License:** MIT | **Patent:** USPTO #63/996,819
+**Version:** v1.0.0-rc1 | **Tests:** 2575 | **Claims:** 20 | **License:** MIT | **Patent:** USPTO #63/996,819
 
 ---
 
@@ -14,7 +14,7 @@ cd metagenesis-core-public
 pip install -r requirements.txt
 ```
 
-Python 3.9+ required. No external services, no API keys, no GPU.
+Python 3.11+ (the version the test suite runs on in CI). No external services, no API keys, no GPU.
 
 ---
 
@@ -24,9 +24,9 @@ Python 3.9+ required. No external services, no API keys, no GPU.
 python scripts/mg_demo.py
 ```
 
-Pick a domain (ML, pharma, finance, materials, digital twin). The demo runs a real claim, creates a signed bundle, and verifies all 5 layers. You will see `PASS` or `FAIL`.
+Pick a domain (ML, pharma, finance, materials, digital twin). The demo takes the bundles of that domain from `proof_library/` and checks each one layer by layer. Each layer reports `PASS`, `FAIL`, or `SKIP`; these bundles are not signed and carry no temporal record, so Layers 4 and 5 report `SKIP`.
 
-Or use the client CLI directly:
+Or run a claim, pack its result into a signed bundle, and verify that bundle:
 
 ```bash
 python scripts/mg_client.py --demo

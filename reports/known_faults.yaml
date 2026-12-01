@@ -1,20 +1,20 @@
 ---
 # Known Faults Registry
 # Authority: MetaGenesis Core / STEW-01
-# Last updated: 2026-12-01 (DATA_001, FAULT_013 and FAULT_014 registered; steward_audit PASS, 2509 tests PASS)
+# Last updated: 2026-12-01 (DATA_001, FAULT_013 and FAULT_014 registered; steward_audit PASS, 2575 tests PASS)
 
 known_faults:
   - fault_id: "ENV_001"
     category: "TEST_ENVIRONMENT"
     severity: "EXPECTED"
     description: >
-      All 2509 tests pass in the reference environment (Python 3.11+, stdlib only).
+      All 2575 tests pass in the reference environment (Python 3.11+, stdlib only).
       No database dependencies. No external services. No network required.
       Local environment deviations may require matching Python version.
     affected_claims: []
     status: "FAULT_EXPECTED"
     ticket_ref: "https://github.com/Lama999901/metagenesis-core-public/issues"
-    mitigation: "Run: python -m pytest tests/ -q  # → 2509 passed"
+    mitigation: "Run: python -m pytest tests/ -q  # → 2575 passed"
 
   - fault_id: "SCOPE_001"
     category: "PROTOCOL_SCOPE"
@@ -45,7 +45,7 @@ known_faults:
       Testing this via pytest would require pytest testing itself through a
       subprocess chain, which is circular and produces no additional confidence.
       The 13 proof tests that deep_verify.py orchestrates ARE the tests —
-      they run directly in the main test suite (2509 tests) and are verified
+      they run directly in the main test suite (2575 tests) and are verified
       by CERT-02 through CERT-12. Excluding deep_verify.py, code coverage
       is 91.9%. This is the honest ceiling. Reporting 88% overall (including
       the untestable orchestrator) would misrepresent the actual state of
@@ -287,6 +287,13 @@ known_faults:
       sign verify accept a directory or a .zip, and mg verify takes --key or
       --fingerprint to check the signature in the same run. A layer that had
       nothing to check is reported as SKIP, not as PASS.
+      Two scripts that only display results were corrected later on the same
+      day: scripts/mg_demo.py (the first command in README.md) and
+      scripts/mg_onboard.py still printed PASS for a skipped layer, and the
+      demo receipt said "verified through 5 independent cryptographic layers"
+      for archives with two layers skipped. Both now print SKIP, the receipts
+      state how many layers were checked, and mg verify prints after its
+      PASS which checks were not made.
       tests/steward/test_security_findings_part2.py (F6) takes three bundle
       formats through thirteen kinds of tampering and requires one verdict
       from all three verifiers.
@@ -314,4 +321,4 @@ audit_metadata:
   expected_faults: 12
   resolved_faults: 3
   system_impact: "NONE — no external dependencies, stdlib only"
-  ci_impact: "NONE — 2509 tests pass, steward_audit PASS"
+  ci_impact: "NONE — 2575 tests pass, steward_audit PASS"
