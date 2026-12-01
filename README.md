@@ -360,7 +360,7 @@ Full limitations: `reports/known_faults.yaml` and `SECURITY.md`
 This is not a prototype.
 
 ```
-Tests:           2497 passing (2497 on Linux/CI; 2491 on win32 — 1 platform skip)
+Tests:           2497 passing (Linux and Windows, both measured in CI)
 File-input:      51.2% (21 of 41 bundles; inputs generated, not measured: DATA_001)
 Claims:          20 active across 8 domains
 Layers:          5 independent (proven by CERT-11)
@@ -374,7 +374,7 @@ Dependencies:    Python 3.11+ stdlib only (zero external dependencies)
 
 ```bash
 python scripts/steward_audit.py         # STEWARD AUDIT: PASS
-python -m pytest tests/ -q              # 2497 passed (2491 + 1 skip on win32)
+python -m pytest tests/ -q              # 2497 passed (Linux and Windows CI)
 python scripts/deep_verify.py           # ALL 13 TESTS PASSED
 python scripts/agent_evolution.py       # ALL 22 CHECKS PASSED
 ```

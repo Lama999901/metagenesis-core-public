@@ -128,7 +128,7 @@ any stale version    → always use v1.0.0-rc1
 
 ```bash
 python scripts/steward_audit.py      # → STEWARD AUDIT: PASS
-python -m pytest tests/ -q           # → 2497 passed (2491 + 1 skip on win32)
+python -m pytest tests/ -q           # → 2497 passed (Linux and Windows CI)
 python scripts/deep_verify.py        # → ALL 13 TESTS PASSED
 python scripts/check_stale_docs.py   # → All critical documentation is current
 python scripts/agent_diff_review.py  # → DIFF REVIEW PASSED
@@ -160,7 +160,7 @@ git push origin feat/description
 
 ```
 Date:        2026-04-12
-Tests:       2497 passing (2497 on Linux/CI; 2491 on win32, 1 platform skip)
+Tests:       2497 passing (Linux and Windows, both measured in CI)
 File-input:  51.2% (21 file-input / 20 built-in; inputs generated: DATA_001)
 Templates:   20 domain templates (all have 4-step Step Chain)
 Layers:      5 verification (integrity + semantic + step chain + signing + temporal)
